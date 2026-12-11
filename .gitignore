@@ -1,0 +1,11 @@
+# Coinbase price data may not be redistributed
+data/CBBTCUSD*.csv
+data/*prices*.csv
+
+# Generated output that contains raw prices (Table 1 summaries can be committed by hand)
+output/matched_days_*.csv
+
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.venv/

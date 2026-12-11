@@ -1,0 +1,42 @@
+# Do Bitcoin prices move more on Fed decision days?
+
+Team: Yuepheng Yang, Nikhil Jangir, Cole Pawlenty, Jacob Moreno
+
+We compare the size of Bitcoin's daily price move on each scheduled FOMC
+policy-statement day with its moves on the same weekday one week before and
+one week after (2016–2025).
+
+## Repository layout
+
+| Path | What it is | Owner |
+|---|---|---|
+| `fomc_gap_analysis.py` | Builds matched sets, computes gaps, Table 1 | Cole |
+| `data/decisions.csv` | FOMC statement dates, type, source link | Yuepheng |
+| `data/CBBTCUSD.csv` | FRED Coinbase Bitcoin prices — **not committed** (see below) | Nikhil |
+| `output/` | Table 1, matched sets, exclusion log (generated) | — |
+| `docs/ai_use_log.md` | AI prompts/outputs we accepted, corrected or rejected | Everyone |
+
+## Reproduce the main result
+
+1. Install Python 3 with `pandas`, `numpy` and `scipy`.
+2. Download prices: https://fred.stlouisfed.org/series/CBBTCUSD → Download → CSV.
+   Save it as `data/CBBTCUSD.csv`. Record the download date below.
+3. Check the worked example:
+   `python fomc_gap_analysis.py --example`  (should print "YES")
+4. Full run:
+   `python fomc_gap_analysis.py --prices data/CBBTCUSD.csv --decisions data/decisions.csv`
+5. Trace one meeting to its raw prices:
+   `python fomc_gap_analysis.py --prices data/CBBTCUSD.csv --decisions data/decisions.csv --show 2016-03-16`
+
+Price data downloaded on: _YYYY-MM-DD (fill in)_
+
+## Why the price file is not in the repo
+
+FRED's notes for this series say Coinbase data may not be reproduced without
+Coinbase's permission. The `.gitignore` keeps `data/CBBTCUSD.csv` out of the
+repo; each person downloads it with the steps above.
+
+## Sources
+
+- Coinbase, Coinbase Bitcoin [CBBTCUSD], retrieved from FRED, Federal Reserve Bank of St. Louis.
+- Board of Governors of the Federal Reserve System, FOMC meeting calendars and historical materials.
