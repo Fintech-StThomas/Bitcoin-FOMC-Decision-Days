@@ -18,6 +18,10 @@ one week after (2016–2025).
 | `build_paper.py` | Merges `paper/` into `paper_draft.md`/`.docx`, shows page count and blanks | Cole |
 | `docs/merge_checklist.md` | Page budget and final pre-submission checks | Cole |
 | `docs/slide_cole.md` | Slide layout and speaking notes, 4:00–6:00 | Cole |
+| `make_figure1.py` | Figure 1 starter: gap per meeting, line at zero | Jacob |
+| `tests/` | Automated checks (`python -m pytest -q tests`) | Cole |
+| `docs/ai_use_note.md` | Team AI-use note (draft) | Everyone |
+| `docs/reflection_guide.md` | Structure for individual reflections | Everyone |
 | `data/decisions.csv` | FOMC statement dates, type, source link | Yuepheng |
 | `data/CBBTCUSD.csv` | FRED Coinbase Bitcoin prices — **not committed** (see below) | Nikhil |
 | `output/` | Table 1, matched sets, exclusion log (generated) | — |
@@ -28,12 +32,15 @@ one week after (2016–2025).
 1. Install Python 3 with `pandas`, `numpy` and `scipy`.
 2. Download prices: https://fred.stlouisfed.org/series/CBBTCUSD → Download → CSV.
    Save it as `data/CBBTCUSD.csv`. Record the download date below.
-3. Check the worked example:
+3. Run the automated checks: `python -m pytest -q tests` (13 should pass).
+   Then check the worked example:
    `python fomc_gap_analysis.py --example`  (should print "YES")
 4. Full run:
    `python fomc_gap_analysis.py --prices data/CBBTCUSD.csv --decisions data/decisions.csv`
 5. Trace one meeting to its raw prices:
    `python fomc_gap_analysis.py --prices data/CBBTCUSD.csv --decisions data/decisions.csv --show 2016-03-16`
+
+Figure 1: `python make_figure1.py output/matched_days_offset7_window1_2016-2025.csv`
 
 Sensitivity checks (Section 4):
 - Two-day move (decision day + next day): add `--window 2`

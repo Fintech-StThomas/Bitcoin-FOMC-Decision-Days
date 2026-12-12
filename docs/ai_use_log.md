@@ -10,3 +10,4 @@ These feed the team AI-use note and each person's reflection.
 | 2026-12-12 | Cole | Claude | Add next-day sensitivity | `--window 2` option | Verified | Hand-computed one meeting matched script |
 | 2026-12-11 | Cole | Claude | Write analysis script | Script reproduces March 2016 example (gap −0.14 pp) | Verified | `--example` matches blueprint |
 | 2026-12-11 | Cole | Claude | Detectable-gap estimate | Used placeholder SD of 3.0 pp | Correct later | Replace with SD from real data |
+| 2026-12-12 | Cole | Claude | Tests, Figure 1 starter, AI-use note draft | 13 tests; plotting script | Verified | Tests pass; figure checked on synthetic data |
