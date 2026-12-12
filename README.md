@@ -11,6 +11,9 @@ one week after (2016–2025).
 | Path | What it is | Owner |
 |---|---|---|
 | `fomc_gap_analysis.py` | Builds matched sets, computes gaps, Table 1 | Cole |
+| `compare_matched.py` | Independent check: compares two matched-days files row by row | Cole |
+| `docs/independent_check.md` | Hand-check of three matched sets against FRED | Cole |
+| `docs/qa_prep_cole.md` | Likely Q&A questions on the method, with answers | Cole |
 | `data/decisions.csv` | FOMC statement dates, type, source link | Yuepheng |
 | `data/CBBTCUSD.csv` | FRED Coinbase Bitcoin prices — **not committed** (see below) | Nikhil |
 | `output/` | Table 1, matched sets, exclusion log (generated) | — |
