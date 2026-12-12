@@ -28,6 +28,11 @@ one week after (2016–2025).
 5. Trace one meeting to its raw prices:
    `python fomc_gap_analysis.py --prices data/CBBTCUSD.csv --decisions data/decisions.csv --show 2016-03-16`
 
+Sensitivity checks (Section 4):
+- Two-day move (decision day + next day): add `--window 2`
+- Comparison days ±14 instead of ±7: add `--offset 14`
+- Different sample period: `--start 2016-01-01 --end 2026-12-31`
+
 Price data downloaded on: _YYYY-MM-DD (fill in)_
 
 ## Why the price file is not in the repo

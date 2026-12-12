@@ -12,6 +12,8 @@ USAGE
 
      Optional:
        --offset 14          comparison days +/-14 instead of +/-7 (sensitivity)
+       --window 2           two-day move: decision day plus next day, vs. the same
+                            two-day span on comparison days (sensitivity)
        --start 2016-01-01 --end 2025-12-31   sample period
        --show 2016-03-16    print the six raw prices behind one meeting (Q&A trace)
        --outdir output      where Table 1 and the matched file are written
@@ -93,33 +95,46 @@ def load_decisions(path):
     return df
 
 
-def price_pair(prices, day):
-    """(prior calendar day price, day price); NaN if either missing."""
+def price_pair(prices, day, window=1):
+    """(price on the day before the window, price on the window's last day).
+
+    window=1: prior calendar day and the day itself (the main measure).
+    window=2: prior calendar day and the NEXT day, i.e. the two-day move
+              that also captures the overnight reaction.
+    NaN if either price is missing.
+    """
     prev = prices.get(day - pd.Timedelta(days=1), np.nan)
-    cur = prices.get(day, np.nan)
+    cur = prices.get(day + pd.Timedelta(days=window - 1), np.nan)
     return prev, cur
 
 
-def build_sets(prices, decisions, offset, start, end):
+def build_sets(prices, decisions, offset, start, end, window=1):
     fed_days = set(decisions.loc[decisions["type"].isin(["scheduled", "unscheduled"]), "date"])
     sched = decisions[(decisions["type"] == "scheduled")
                       & (decisions["date"] >= start) & (decisions["date"] <= end)]
     rows = []
     for d in sorted(sched["date"]):
         before, after = d - pd.Timedelta(days=offset), d + pd.Timedelta(days=offset)
-        row = {"decision_date": d.date(), "before_date": before.date(), "after_date": after.date()}
+        row = {"decision_date": d.date(), "before_date": before.date(), "after_date": after.date(),
+               "window_days": window}
         reasons = []
         for role, day in (("before", before), ("decision", d), ("after", after)):
-            prev, cur = price_pair(prices, day)
+            prev, cur = price_pair(prices, day, window)
             row[f"{role}_prev_price"], row[f"{role}_price"] = prev, cur
             if np.isnan(prev) or np.isnan(cur):
                 reasons.append(f"missing price around {role} day")
                 row[f"{role}_move_pct"] = np.nan
             else:
                 row[f"{role}_move_pct"] = abs_move(prev, cur)
-        for role, day in (("before", before), ("after", after)):
-            if day in fed_days:
-                reasons.append(f"{role} comparison day is a Fed decision")
+        # A comparison window may not contain any Fed decision; the decision
+        # window may not contain a second one.
+        for role, day in (("before", before), ("after", after), ("decision", d)):
+            first = 1 if role == "decision" else 0
+            span = [day + pd.Timedelta(days=k) for k in range(first, window)]
+            if any(x in fed_days for x in span):
+                label = "decision window contains another" if role == "decision" \
+                    else f"{role} comparison window contains a"
+                reasons.append(f"{label} Fed decision")
         row["included"] = not reasons
         row["exclusion_reason"] = "; ".join(reasons)
         if row["included"]:
@@ -173,7 +188,8 @@ def show_meeting(sets, date):
     print(f"\nTrace for decision {date}")
     for role in ("before", "decision", "after"):
         day = r[f"{role}_date"] if role != "decision" else r["decision_date"]
-        print(f"  {role:8s} {day}: prior {r[f'{role}_prev_price']}, day {r[f'{role}_price']}, "
+        end = "day" if r["window_days"] == 1 else "next day"
+        print(f"  {role:8s} {day}: prior day {r[f'{role}_prev_price']}, {end} {r[f'{role}_price']}, "
               f"move {r[f'{role}_move_pct']:.4f}%")
     if r["included"]:
         print(f"  gap = {r['gap_pp']:.4f} pp")
@@ -187,6 +203,8 @@ def main():
     ap.add_argument("--prices")
     ap.add_argument("--decisions")
     ap.add_argument("--offset", type=int, default=7)
+    ap.add_argument("--window", type=int, default=1,
+                    help="1 = one-day move (main); 2 = day plus next day (sensitivity)")
     ap.add_argument("--start", default="2016-01-01")
     ap.add_argument("--end", default="2025-12-31")
     ap.add_argument("--show")
@@ -207,11 +225,14 @@ def main():
 
     prices = load_prices(a.prices)
     decisions = load_decisions(a.decisions)
-    sets = build_sets(prices, decisions, a.offset, pd.Timestamp(a.start), pd.Timestamp(a.end))
+    if a.window not in (1, 2):
+        ap.error("--window must be 1 (decision day) or 2 (decision day plus next day)")
+    sets = build_sets(prices, decisions, a.offset, pd.Timestamp(a.start), pd.Timestamp(a.end),
+                      a.window)
 
     out = Path(a.outdir)
     out.mkdir(exist_ok=True)
-    tag = f"offset{a.offset}_{a.start[:4]}-{a.end[:4]}"
+    tag = f"offset{a.offset}_window{a.window}_{a.start[:4]}-{a.end[:4]}"
     sets.to_csv(out / f"matched_days_{tag}.csv", index=False)
     sets[~sets["included"]][["decision_date", "exclusion_reason"]].to_csv(
         out / f"excluded_{tag}.csv", index=False)
@@ -223,7 +244,8 @@ def main():
     table = pd.DataFrame({"Statistic": res.keys(), "Value": res.values()})
     table.to_csv(out / f"table1_{tag}.csv", index=False)
 
-    print(f"\nTable 1. Bitcoin absolute daily moves on FOMC decision days vs. "
+    span = "one-day" if a.window == 1 else "two-day (day + next day)"
+    print(f"\nTable 1. Bitcoin absolute {span} moves on FOMC decision days vs. "
           f"same weekday +/-{a.offset} days ({a.start} to {a.end})")
     for k, v in res.items():
         print(f"  {k:45s} {v:.4f}" if isinstance(v, float) else f"  {k:45s} {v}")
