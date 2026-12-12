@@ -9,3 +9,7 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 .venv/
+
+# Built from paper/*.md by build_paper.py
+paper_draft.md
+paper_draft.docx

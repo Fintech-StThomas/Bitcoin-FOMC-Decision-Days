@@ -1,7 +1,8 @@
 # 3. Empirical method and main results
 
-*Draft by Cole Pawlenty. Bracketed items `[ ]` are filled in from the final run of
-`fomc_gap_analysis.py`. Do not type numbers by hand. Copy them from `output/table1_*.csv`.*
+<!-- Owner: Cole. Target: about 1¼ pages (~600 words, excluding Table 1).
+     Bracketed items [ ] come from the final run of fomc_gap_analysis.py.
+     Do not type numbers by hand. Copy them from output/table1_*.csv. -->
 
 ## 3.1 Measuring the size of a daily move
 

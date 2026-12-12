@@ -14,6 +14,10 @@ one week after (2016–2025).
 | `compare_matched.py` | Independent check: compares two matched-days files row by row | Cole |
 | `docs/independent_check.md` | Hand-check of three matched sets against FRED | Cole |
 | `docs/qa_prep_cole.md` | Likely Q&A questions on the method, with answers | Cole |
+| `paper/` | One file per paper section; each person edits only their own | Everyone |
+| `build_paper.py` | Merges `paper/` into `paper_draft.md`/`.docx`, shows page count and blanks | Cole |
+| `docs/merge_checklist.md` | Page budget and final pre-submission checks | Cole |
+| `docs/slide_cole.md` | Slide layout and speaking notes, 4:00–6:00 | Cole |
 | `data/decisions.csv` | FOMC statement dates, type, source link | Yuepheng |
 | `data/CBBTCUSD.csv` | FRED Coinbase Bitcoin prices — **not committed** (see below) | Nikhil |
 | `output/` | Table 1, matched sets, exclusion log (generated) | — |
