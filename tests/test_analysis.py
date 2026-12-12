@@ -129,3 +129,54 @@ class TestCompareTool(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+import check_decisions as cd  # noqa: E402
+import fetch_prices as fp  # noqa: E402
+
+
+class TestCheckDecisions(unittest.TestCase):
+    def good(self):
+        # 8 Wednesdays in 2016, six weeks apart
+        dates = pd.date_range("2016-01-27", periods=8, freq="6W-WED")
+        return pd.DataFrame({"date": dates.strftime("%Y-%m-%d"), "type": "scheduled", "source": "x"})
+
+    def run_check(self, df):
+        return cd.check(df, pd.Timestamp("2016-01-01"), pd.Timestamp("2016-12-31"))
+
+    def test_clean_file(self):
+        self.assertEqual(self.run_check(self.good()), ([], []))
+
+    def test_errors(self):
+        df = self.good()
+        df.loc[0, "date"] = "2016-13-01"
+        df.loc[1, "type"] = "meeting"
+        df.loc[2, "source"] = ""
+        df.loc[3, "date"] = df.loc[4, "date"]
+        errors, _ = self.run_check(df)
+        text = " ".join(errors)
+        for part in ("unreadable date", "unknown type", "empty source", "duplicate date"):
+            self.assertIn(part, text)
+
+    def test_warnings(self):
+        df = self.good()
+        df.loc[0, "date"] = "2016-01-28"        # a Thursday
+        df = df.drop(index=7)                    # only 7 in the year
+        _, warnings = self.run_check(df)
+        text = " ".join(warnings)
+        self.assertIn("Thursday", text)
+        self.assertIn("7 scheduled", text)
+
+    def test_march_2020_flagged(self):
+        df = pd.DataFrame({"date": ["2020-01-29"], "type": ["scheduled"], "source": ["x"]})
+        _, warnings = cd.check(df, pd.Timestamp("2020-01-01"), pd.Timestamp("2020-12-31"))
+        self.assertTrue(any("March 2020" in w for w in warnings))
+
+
+class TestFetchSummary(unittest.TestCase):
+    def test_summary(self):
+        raw = b"observation_date,CBBTCUSD\n2016-03-15,415.41\n2016-03-16,.\n2016-03-17,416.07\n"
+        s = fp.summarize(raw)
+        self.assertIn("rows: 3", s)
+        self.assertIn("last date: 2016-03-17", s)
+        self.assertIn("missing values: 1", s)

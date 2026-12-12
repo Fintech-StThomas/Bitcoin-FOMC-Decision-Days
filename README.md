@@ -22,6 +22,8 @@ one week after (2016–2025).
 | `tests/` | Automated checks (`python -m pytest -q tests`) | Cole |
 | `docs/ai_use_note.md` | Team AI-use note (draft) | Everyone |
 | `docs/reflection_guide.md` | Structure for individual reflections | Everyone |
+| `fetch_prices.py` | Downloads the FRED prices and logs date, rows and a fingerprint | Nikhil |
+| `check_decisions.py` | Catches typos and gaps in `decisions.csv` | Yuepheng / Nikhil |
 | `data/decisions.csv` | FOMC statement dates, type, source link | Yuepheng |
 | `data/CBBTCUSD.csv` | FRED Coinbase Bitcoin prices — **not committed** (see below) | Nikhil |
 | `output/` | Table 1, matched sets, exclusion log (generated) | — |
@@ -30,9 +32,10 @@ one week after (2016–2025).
 ## Reproduce the main result
 
 1. Install Python 3 with `pandas`, `numpy` and `scipy`.
-2. Download prices: https://fred.stlouisfed.org/series/CBBTCUSD → Download → CSV.
-   Save it as `data/CBBTCUSD.csv`. Record the download date below.
-3. Run the automated checks: `python -m pytest -q tests` (13 should pass).
+2. Download prices: `python fetch_prices.py`, or by hand from https://fred.stlouisfed.org/series/CBBTCUSD
+   (Download → CSV, save as `data/CBBTCUSD.csv`, then `python fetch_prices.py --log-only`).
+   This logs the download date in `data/download_log.txt`. Check the dates file: `python check_decisions.py data/decisions.csv`.
+3. Run the automated checks: `python -m pytest -q tests` (18 should pass).
    Then check the worked example:
    `python fomc_gap_analysis.py --example`  (should print "YES")
 4. Full run:
