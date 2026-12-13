@@ -15,7 +15,7 @@ unfilled `[ ]` blanks per section.
 |---|---|---|---|
 | 1. Introduction, literature, hypothesis | Yuepheng | ~1¼ pages | |
 | 2. Data and sample | Nikhil | ~1¼ pages | |
-| 3. Method and main results | Cole | ~1¼ pages | Trimmed to ~1.1 pages; numbers pending |
+| 3. Method and main results | Cole | ~1¼ pages | ~1.1 pages; PRELIMINARY numbers in, rerun after final calendar |
 | 4. Robustness and conclusion | Jacob | ~1¼ pages | |
 | **Total** | | **4–6 pages** | |
 
