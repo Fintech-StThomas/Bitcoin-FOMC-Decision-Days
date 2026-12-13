@@ -1,0 +1,6 @@
+--- downloaded 2026-12-13 17:04 UTC via https://fred.stlouisfed.org/graph/fredgraph.csv?id=CBBTCUSD
+rows: 4395
+first date: 2014-12-01
+last date: 2026-12-12
+missing values: 35
+sha256: 160c92dfcb5f51e13b24c074279040b627fc46766e5ce1580b55a15f0acbcde7

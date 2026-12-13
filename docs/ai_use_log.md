@@ -11,3 +11,4 @@ These feed the team AI-use note and each person's reflection.
 | 2026-12-11 | Cole | Claude | Write analysis script | Script reproduces March 2016 example (gap −0.14 pp) | Verified | `--example` matches blueprint |
 | 2026-12-11 | Cole | Claude | Detectable-gap estimate | Used placeholder SD of 3.0 pp | Correct later | Replace with SD from real data |
 | 2026-12-12 | Cole | Claude | Tests, Figure 1 starter, AI-use note draft | 13 tests; plotting script | Verified | Tests pass; figure checked on synthetic data |
+| 2026-12-13 | Nikhil | OpenAI Codex | Prepare the data section and matches for the team repo | Map the independent returns to Cole's column names and retain derived values only | Calculations verified, independent calendar review pending | The FRED download matched the earlier sample. Cole's code agreed on 79 meetings and ten shared fields using Nikhil's calendar. Repeat with Yuepheng's completed file. |

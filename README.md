@@ -26,6 +26,8 @@ one week after (2016–2025).
 | `check_decisions.py` | Catches typos and gaps in `decisions.csv` | Yuepheng / Nikhil |
 | `data/decisions.csv` | FOMC statement dates, type, source link | Yuepheng |
 | `data/CBBTCUSD.csv` | FRED Coinbase Bitcoin prices — **not committed** (see below) | Nikhil |
+| [data/matched_days.csv](data/matched_days.csv) | Independent 79-meeting comparison file, derived moves and dates only | Nikhil |
+| [docs/slide_nikhil.md](docs/slide_nikhil.md) | Sample chart and speaking notes, 2:00–4:00 | Nikhil |
 | `output/` | Table 1, matched sets, exclusion log (generated) | — |
 | `docs/ai_use_log.md` | AI prompts/outputs we accepted, corrected or rejected | Everyone |
 
@@ -50,7 +52,31 @@ Sensitivity checks (Section 4):
 - Comparison days ±14 instead of ±7: add `--offset 14`
 - Different sample period: `--start 2016-01-01 --end 2026-12-31`
 
-Price data downloaded on: _YYYY-MM-DD (fill in)_
+Nikhil downloaded prices on **December 13, 2026**. See [the download log](data/download_log.txt)
+for the full series fingerprint. Of 3,653 calendar days in 2016–2025, only
+September 4, 2020 lacks a price. The full download spans additional years.
+
+## Cross-checking the matched sample
+
+Nikhil's [independent matches](data/matched_days.csv) use the 2016–2025
+statement dates he collected from the Fed archive, a one-day move and
+comparison days seven days either side. The file contains 79 rows and
+excludes the six raw price columns. The three moves and their comparison
+average are percentages. The gap is in percentage points.
+
+Run the full analysis in step 4 with Yuepheng's completed calendar before
+comparing the files. A calendar containing only the March 2016 worked
+example produces just one row. Keep the two date sources independent.
+
+```sh
+python compare_matched.py output/matched_days_offset7_window1_2016-2025.csv data/matched_days.csv --out output/check_report.md
+```
+
+Check that 79 dates and ten shared fields agree. Investigate differences
+against the original statements and price dates. In particular, verify the
+[March 2020 cancellation](https://www.federalreserve.gov/monetarypolicy/fomchistorical2020.htm)
+and the Thursday decisions of November 8, 2018, November 5, 2020 and
+November 7, 2024. The price-bearing output stays local.
 
 ## Why the price file is not in the repo
 
