@@ -3,8 +3,9 @@
 <!-- Owner: Cole. Target: about 1¼ pages (~600 words, excluding Table 1).
      Bracketed items [ ] come from the final run of fomc_gap_analysis.py.
      Do not type numbers by hand. Copy them from output/table1_*.csv.
-     PRELIMINARY NUMBERS (2026-12-13): computed from Nikhil's data/matched_days.csv
-     (his own FOMC calendar). Rerun with Yuepheng's decisions.csv, confirm the two
+     NUMBERS (2026-12-13): computed from Nikhil's data/matched_days.csv and
+     reproduced exactly (79/79) by fomc_gap_analysis.py from the raw FRED file
+     (sha256 160c92df...). Still based on Nikhil's calendar. Rerun with Yuepheng's decisions.csv, confirm the two
      agree with compare_matched.py, then replace any number that changes. -->
 
 ## 3.1 Measure and comparison

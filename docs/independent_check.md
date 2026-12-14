@@ -15,10 +15,10 @@ python compare_matched.py output/matched_days_offset7_window1_2016-2025.csv data
 
 | Item | Result |
 |---|---|
-| Meetings in my file / Nikhil's file | [ ] / [ ] |
-| Meetings in only one file | [none / list] |
-| Differing values | [0 / number] |
-| How each difference was resolved | [ ] |
+| Meetings in my file / Nikhil's file | 79 / 79 (using Nikhil's dates; rerun with Yuepheng's) |
+| Meetings in only one file | None |
+| Differing values | 0 across 10 shared fields |
+| How each difference was resolved | Not needed. Price file fingerprint matches Nikhil's log (sha256 160c92df…) |
 
 ## Part B: Three sets checked by hand
 

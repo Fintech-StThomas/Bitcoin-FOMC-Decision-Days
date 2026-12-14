@@ -59,32 +59,31 @@ data, each half has about 40 meetings, and neither half differs clearly from
 zero. If the team mentions it, present it as exploratory, describe it as a
 pattern rather than a finding, and don't test it as if it had been planned.
 
-## Partial check and sensitivity runs, 2022–2025 only (2026-12-13)
+## Full independent check and sensitivity runs, 2016–2025 (2026-12-13)
 
-Cole uploaded a FRED file covering **2021-12-12 to 2026-12-12 only** (1,827 rows,
-sha256 `efd36e5c…`). That is the FRED website's default 5-year download, **not**
-Nikhil's full file (`160c92df…`, from 2014). Re-download with the full range:
-`python fetch_prices.py`, or on the FRED page set the date range to *Max*
-before clicking Download.
+Price file: Cole's upload of the full FRED series. **sha256 `160c92df…`,
+identical to Nikhil's logged download** (4,395 rows, 2014-12-01 to 2026-12-12).
+(An earlier upload covered only 2021-12-12 onward, the FRED website's 5-year
+default, and is superseded.)
 
-**Independent check, 2022–2025:** rebuilt all 32 meetings from these raw prices
-using Nikhil's dates and compared them with `compare_matched.py`. **All 32 agree
-on every field** (dates, three moves, comparison average, gap, inclusion).
-2016–2021 is still unchecked, and so is Nikhil's calendar itself (it needs
-Yuepheng's file).
+**Independent check:** Cole's script rebuilt all 79 meetings from the raw prices
+using Nikhil's dates. `compare_matched.py` reports that **all 79 agree on every
+field**. The script also reproduces the March 2016 worked example. Still open:
+checking Nikhil's *calendar* against Yuepheng's independent `decisions.csv`.
 
-**Sensitivity runs on 2022–2025 (N = 32, none excluded):**
+**Main result and sensitivity checks (N = 79, none excluded in any version):**
 
-| Version | Avg. move, decision (%) | Avg. move, comparison (%) | Mean gap (pp) | 95% CI (pp) | *p* | Median gap (pp) |
-|---|---|---|---|---|---|---|
-| Main: one-day, ±7 days | 2.50 | 2.19 | +0.31 | −0.67 to 1.30 | 0.52 | +0.28 |
-| Two-day window, ±7 days | 2.50 | 2.45 | +0.05 | −1.05 to 1.15 | 0.92 | −0.79 |
-| One-day, ±14 days | 2.50 | 2.10 | +0.40 | −0.43 to 1.24 | 0.33 | +0.01 |
+| Version | Avg. move, decision (%) | Avg. move, comparison (%) | Mean gap (pp) | 95% CI (pp) | *p* | Median gap (pp) | Signed-rank *p* |
+|---|---|---|---|---|---|---|---|
+| **Main: one-day, ±7 days** | 2.69 | 2.90 | −0.22 | −1.00 to 0.57 | 0.59 | −0.38 | 0.33 |
+| Two-day window, ±7 days | 3.79 | 4.02 | −0.24 | −1.40 to 0.93 | 0.69 | −0.57 | 0.41 |
+| One-day, ±14 days | 2.69 | 2.39 | +0.29 | −0.38 to 0.97 | 0.39 | −0.09 | 0.77 |
 
-All three intervals include zero, so the conclusion does not change in this
-period. One detail for Section 4: decision-day two-day moves (2.50%) are no larger
-than the one-day moves (2.50%), while comparison-day moves grow from 2.19% to
-2.45%. That *may* mean part of the decision-day move reverses the next day, but
-with 32 meetings this is a description, not a finding.
+**Conclusion unchanged in every version:** every interval includes zero. The
+mean gap changes sign with ±14 days because the ±14 comparison days happen to be
+calmer on average (2.39% vs. 2.90%), not because decision days changed. The
+median stays near zero or negative. This is itself a useful point for Section 4:
+the estimate is small relative to how much it moves when the comparison days
+change.
 
-Rerun all three on 2016–2025 once the full price file is available.
+The 2022–2025-only runs from the partial file (N = 32) also all included zero.
