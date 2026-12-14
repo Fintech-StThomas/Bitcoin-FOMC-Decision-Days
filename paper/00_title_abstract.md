@@ -14,6 +14,6 @@ on comparison days, a gap of −0.22 percentage points (95% confidence interval:
 Two sensitivity checks also include zero. Within the day, one-minute prices show higher volatility in the 40
 minutes around the statement (gap 0.39 points; interval 0.18 to 0.60), while
 full-day volatility is not clearly higher. Scheduled Fed decisions are thus
-associated with a short burst of volatility, not a larger daily move.
+associated with a short burst of volatility, not a clearly larger daily move.
 
 **Keywords:** Bitcoin; FOMC; monetary policy announcements; volatility; event study

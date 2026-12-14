@@ -53,7 +53,7 @@ WINDOWS = {  # label: (start, end) in minutes relative to 2:00 p.m. Eastern
 
 
 def day_start(day):
-    """Start of the FRED day ending at 5 p.m. Pacific on `day`, in UTC."""
+    """Start of the day ending at 5 p.m. Pacific local time on `day` (5 p.m. the day before), in UTC."""
     return (dt.datetime(day.year, day.month, day.day, 17, tzinfo=PT)
             - dt.timedelta(days=1)).astimezone(dt.timezone.utc)
 
@@ -84,7 +84,7 @@ def fetch(days, raw_dir):
                 raise RuntimeError(f"could not fetch {url}")
             time.sleep(0.25)
         if len({r[0] for r in rows}) != 1500:
-            raise RuntimeError(f"{day:%Y-%m-%d}: expected 1500 minutes, got {len(rows)}")
+            raise RuntimeError(f"{day:%Y-%m-%d}: expected 1500 minutes, got {len({r[0] for r in rows})}")
         out.write_text(json.dumps(rows))
         print("saved", out.name)
 

@@ -91,8 +91,8 @@ conference gives a similar result. The rise does not extend to the rest of the
 day. In a placebo window at 10:00 a.m., which we chose ourselves, decision days
 were significantly calmer than comparison days, and over the full day realized
 volatility shows no clear difference (−0.19 points, 95% CI: −0.68 to 0.30). So
-decision days are not simply more volatile days: they are calmer before the
-statement and more volatile just after it. Because the mornings differ too, the
+decision days are not simply more volatile days: they are calmer in the morning
+and more volatile just after the statement. Because the mornings differ too, the
 comparison days are a less exact benchmark within the day than they are for the
 daily move.
 
