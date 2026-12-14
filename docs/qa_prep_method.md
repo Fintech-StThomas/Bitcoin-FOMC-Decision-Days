@@ -46,7 +46,9 @@ trace by hand.
 **Does the daily price capture the announcement?**
 Yes. The statement comes out at 2:00 p.m. Eastern (11:00 a.m. Pacific), and FRED
 records the price at 5 p.m. Pacific, so the decision-day move includes the
-statement, the press conference and about six hours of trading. A reaction that
+statement, the press conference and about six hours of trading. (Before 2019 the
+Fed held a press conference only after every other meeting, so 12 of our 79
+decision days had none; from 2019 every meeting had one.) A reaction that
 continues overnight lands in the next day, which is why we run the two-day check
 (`--window 2`).
 
@@ -64,7 +66,9 @@ sample were holds, so dropping them would also shrink the sample a lot.
 **Can you say the Fed *caused* bigger moves?**
 No. We show an association. Other news can land on decision days, and a
 comparison day could coincide with a CPI release or a crypto-specific event. We
-discuss this as a limitation.
+discuss this as a limitation. CPI fell on 7 of 79 decision days and 13 of 158
+comparison days, a similar share, and jobs reports (usually released on Fridays) never
+fell on either.
 
 **What if your interval includes zero?**
 Then we can't tell decision days apart from comparable days *at the daily

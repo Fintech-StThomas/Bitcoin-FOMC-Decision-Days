@@ -2,7 +2,9 @@
 
 <!-- Target: about 1¼ pages (~600 words, excluding Table 2 and Figure 1).
      Numbers from output/table1_*.csv, output/matched_days_*.csv and
-     output/robustness_extras_*.csv (robustness_extras.py) from the final run. -->
+     output/robustness_extras_*.csv (robustness_extras.py) from the final run;
+     CPI and jobs-report overlaps from output/release_overlaps_offset7.csv
+     (release_overlaps.py). -->
 
 ## 4.1 Extreme meetings and the median
 
@@ -53,9 +55,13 @@ is small compared with how much it shifts when the benchmark changes.
 First, daily prices cannot isolate the announcement. Other news on the same day
 enters the decision-day move, and an intraday reaction that reverses before
 5 p.m. Pacific leaves no trace. A daily design can therefore miss the short-lived
-reactions that intraday studies detect. Second, comparison days can coincide
-with crypto-specific events or other macroeconomic releases, such as CPI, which
-makes the benchmark noisier. Third, we use one exchange's price. Prices on major
+reactions that intraday studies detect (Karau, 2023; Kroner, Mohammed and Vega,
+2026). Second, comparison days can coincide with crypto-specific events or other
+macroeconomic releases, which makes the benchmark noisier. Using release dates
+from ALFRED (Federal Reserve Bank of St. Louis, n.d.), CPI reports came out on
+7 of the 79 decision days and 13 of the 158 comparison days, a similar share,
+and no decision or comparison day had a jobs report (these usually come out on
+Fridays), so these releases do not tilt the comparison. Third, we use one exchange's price. Prices on major
 exchanges move closely together, but we do not test this. Finally, with 79
 meetings, a true mean gap smaller than about 1.1 points would be hard to detect.
 
