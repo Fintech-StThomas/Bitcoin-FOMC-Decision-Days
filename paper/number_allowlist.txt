@@ -1,0 +1,14 @@
+# Numbers check_numbers.py accepts without an output file.
+# Format: one number per line, exactly as written in the paper (no sign, %, or
+# thousands comma; times as H:MM), then a space and the reason. Lines starting
+# with # are comments. Keep this short: results belong in output/, not here.
+1      formula constant: previous calendar day (d - 1) and the "- 1" in P(d)/P(d-1) - 1
+5      FRED's 5 p.m. Pacific price time; 5% significance level
+7      comparison offset in days (D - 7, D + 7), set by --offset 7
+100    formula constant: x 100 converts a change to percent
+95     95% confidence level, fixed by the method
+80     80% power used for the minimum detectable gap, fixed by the method
+2:00   FOMC statements are released at 2:00 p.m. Eastern (Fed calendar)
+11:00  the same release time in Pacific time, 11:00 a.m.
+58     literature fact: Corbet et al. (2020) study 58 digital assets (Section 1.2, not our result)
+30     literature fact: Benigno and Rosa (2023) use a 30-minute window (Section 1.2, not our result)

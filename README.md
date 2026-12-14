@@ -16,6 +16,7 @@ one week after (2016–2025).
 | `docs/qa_prep_cole.md` | Likely Q&A questions on the method, with answers | Cole |
 | `paper/` | One file per paper section; each person edits only their own | Everyone |
 | `build_paper.py` | Merges `paper/` into `paper_draft.md`/`.docx`, shows page count and blanks | Cole |
+| `check_numbers.py` | Flags numbers in `paper/*.md` not found in `output/` (constants in `paper/number_allowlist.txt`) | Cole |
 | `docs/merge_checklist.md` | Page budget and final pre-submission checks | Cole |
 | `docs/slide_cole.md` | Slide layout and speaking notes, 4:00–6:00 | Cole |
 | `make_figure1.py` | Figure 1 starter: gap per meeting, line at zero | Jacob |

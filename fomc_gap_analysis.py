@@ -168,6 +168,7 @@ def main_test(sets):
         "Avg. absolute move, decision day (%)": used["decision_move_pct"].mean(),
         "Avg. absolute move, comparison days (%)": used["comparison_avg_pct"].mean(),
         "Mean gap (pp)": mean,
+        "SD of gaps (pp)": sd,
         "Std. error of mean gap (pp)": se,
         "95% CI lower (pp)": mean - t_crit * se,
         "95% CI upper (pp)": mean + t_crit * se,
