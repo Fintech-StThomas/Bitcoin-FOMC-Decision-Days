@@ -23,7 +23,7 @@ Title, abstract, tables, figures, references and appendix don't count.
 
 ## Before submitting: content
 - [x] `build_paper.py` reports **0 blanks** in every section (remaining matches are formulas, captions and reference labels).
-- [x] Abstract is 100–150 words (149) and gives: question, dates, N, comparison, gap, interval, one limitation.
+- [x] Abstract is 100–150 words (146) and gives: question, dates, N, comparison, gap, interval, one limitation.
 - [x] Every number in the text matches `output/table1_*.csv` from the **final** run (same date and price file).
 - [ ] `python check_numbers.py output/` reports 0 unmatched numbers.
 - [ ] After any rerun, recheck by hand the two results allowlisted in `paper/number_allowlist.txt` (−0.24 and 2.90 in Section 4.2).

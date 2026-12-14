@@ -19,6 +19,7 @@ Every task is open to anyone on the team.
 | `make_figure1.py` | Figure 1: gap per meeting, line at zero |
 | `fetch_prices.py` | Downloads the FRED prices and logs date, rows and a fingerprint |
 | `check_decisions.py` | Catches typos and gaps in `decisions.csv` |
+| `intraday_check.py` | Section 4.3 and Table 3: volatility in the hour around each statement from Coinbase one-minute candles (`--fetch` downloads them to the git-ignored `data/intraday/`) |
 | `release_overlaps.py` | Counts decision and comparison days with CPI or jobs-report releases (Section 4.3) |
 | `robustness_extras.py` | Wilcoxon test, trimmed mean and period split quoted in Section 4 |
 | `check_numbers.py` | Flags numbers in `paper/*.md` not found in `output/` (constants in `paper/number_allowlist.txt`) |
@@ -84,9 +85,12 @@ and November 7, 2024 fell on Thursdays. The price-bearing output stays local.
 
 FRED's notes for this series say Coinbase data may not be reproduced without
 Coinbase's permission. The `.gitignore` keeps `data/CBBTCUSD.csv` out of the
-repo; each person downloads it with the steps above.
+repo; each person downloads it with the steps above. The same applies to the one-minute candles used by
+`intraday_check.py`: they stay in the git-ignored `data/intraday/` folder, and only
+summary statistics (`output/intraday_check.csv`) are committed.
 
 ## Sources
 
 - Coinbase, Coinbase Bitcoin [CBBTCUSD], retrieved from FRED, Federal Reserve Bank of St. Louis.
 - Board of Governors of the Federal Reserve System, FOMC meeting calendars and historical materials.
+- Coinbase Exchange public market data, BTC-USD one-minute candles (`intraday_check.py`).

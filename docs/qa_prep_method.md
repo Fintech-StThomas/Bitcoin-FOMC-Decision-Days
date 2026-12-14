@@ -91,3 +91,11 @@ AI drafted the analysis script and the method section. We verified the script
 against the hand-calculated March 2016 example, checked a two-day-window meeting
 by hand, and replaced a placeholder standard deviation with the real one. [Add
 your own example.]
+
+**Other studies find Bitcoin reacts to Fed announcements. Doesn't your result contradict them?**
+No. They measure volatility in the first 30 to 90 minutes; we measure the move over
+the whole day. Section 4.3 repeats our comparison with one-minute Coinbase prices:
+volatility from 1:50 to 2:30 p.m. Eastern is clearly higher on decision days, at 38 of
+40 meetings since 2021, while a 10:00 a.m. window shows no rise and full-day volatility
+shows no difference. So there is a short burst, but it doesn't make the day's move
+larger. The 2021 split was not planned, so we report the full-sample result first.

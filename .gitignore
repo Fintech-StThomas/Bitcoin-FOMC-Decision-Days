@@ -13,3 +13,6 @@ __pycache__/
 # Built from paper/*.md by build_paper.py
 paper_draft.md
 paper_draft.docx
+
+# Coinbase 1-minute candles for intraday_check.py (may not be redistributed)
+data/intraday/

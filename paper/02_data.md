@@ -6,7 +6,7 @@
 
 We used daily U.S. dollar prices for one bitcoin from Coinbase, retrieved
 through the Federal Reserve Bank of St. Louis's FRED database on December 13,
-2026 (Coinbase, n.d., series CBBTCUSD). FRED records a price at 5 p.m.
+2026 (Coinbase, n.d.-a, series CBBTCUSD). FRED records a price at 5 p.m.
 Pacific standard time each day. We kept weekends because Bitcoin trades
 continuously. We used the December 31, 2015 observation to calculate the
 first daily change in our January 2016 through December 2025 sample.
