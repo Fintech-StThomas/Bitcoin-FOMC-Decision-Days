@@ -15,7 +15,7 @@ python compare_matched.py output/matched_days_offset7_window1_2016-2025.csv data
 
 | Item | Result |
 |---|---|
-| Meetings in my file / Nikhil's file | 79 / 79 (using Nikhil's dates; rerun with Yuepheng's) |
+| Meetings in my file / Nikhil's file | 79 / 79, built from two independently compiled date lists (`data/decisions.csv` vs. Nikhil's) |
 | Meetings in only one file | None |
 | Differing values | 0 across 10 shared fields |
 | How each difference was resolved | Not needed. Price file fingerprint matches Nikhil's log (sha256 160c92df…) |
@@ -77,5 +77,6 @@ Nikhil's matched file agrees with an independent rebuild from the raw FRED price
 for all 79 meetings and all 10 shared fields (Part A). Three sets recomputed by
 hand, a calm 2016 meeting, the most extreme 2017 meeting and a Thursday 2020
 meeting, match both files to four decimal places (Part B). No errors were
-found. Remaining: confirm the ticked prices on the FRED website, and repeat Part A
-with Yuepheng's independent calendar.
+found. Part A was repeated with `data/decisions.csv`, compiled separately from the Fed
+calendar pages, and still agrees on all 79 meetings. Remaining: confirm the
+ticked prices on the FRED website.

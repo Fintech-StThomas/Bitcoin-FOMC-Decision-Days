@@ -1,0 +1,15 @@
+Statistic,Value
+"Meetings in calendar (scheduled, in period)",79.0
+Meetings excluded,0.0
+Meetings used (N),79.0
+"Avg. absolute move, decision day (%)",3.7873559985324583
+"Avg. absolute move, comparison days (%)",4.022897597814536
+Mean gap (pp),-0.23554159928207757
+Std. error of mean gap (pp),0.5845943600218932
+95% CI lower (pp),-1.3993795673755098
+95% CI upper (pp),0.9282963688113548
+t-statistic,-0.4029145941012097
+p-value (two-sided),0.6881132904128839
+Median gap (pp),-0.5697162429101725
+Share of meetings with positive gap,0.45569620253164556
+"Min. detectable gap, 80% power (pp)",1.6585531399393454
