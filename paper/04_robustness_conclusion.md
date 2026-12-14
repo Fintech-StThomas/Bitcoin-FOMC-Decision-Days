@@ -16,8 +16,8 @@ their comparison average, so the main result does not rest on a few extreme days
 
 The largest gaps in both directions come from single large moves. The biggest
 positive gap, 10.34 points on April 29, 2020, reflects a 13.05% decision-day move
-during the early pandemic. The most negative gaps come from turbulent
-*comparison* days rather than quiet decision days. Besides December 13, 2017
+during the early pandemic. The most negative gaps come mainly from turbulent
+*comparison* days. Besides December 13, 2017
 (Section 2), the November 2, 2022 decision had a comparison average of 8.91%
 because the week after was the collapse of the FTX exchange, giving a gap of
 −7.29 points. Crypto-specific news on comparison days adds noise to the
@@ -44,8 +44,8 @@ days serve as the benchmark, but under every choice the interval includes zero.
 
 **Figure 1** plots the gap for each of the 79 decisions in the main
 specification. Gaps are scattered on both sides of zero throughout the decade,
-with the largest swings in 2017, 2020 and 2022, when Bitcoin itself was most
-volatile.
+and the largest gaps in either direction come from single days with very large
+moves.
 
 **Figure 1.** Gap between Bitcoin's absolute move on each scheduled FOMC decision
 day and the average of the same weekday one week before and after, 2016–2025.
@@ -58,9 +58,9 @@ same day, and a comparison day can coincide with a CPI release, a jobs report or
 crypto-specific news. Using release dates from ALFRED (data/macro_releases.csv),
 CPI releases fell on a similar share of decision days and comparison days, and
 no decision or comparison day was a jobs-report day, so these releases are
-unlikely to explain the gap. Intraday studies measure Bitcoin's reaction to Fed news over
-windows of an hour or less (Karau, 2023); Benigno and Rosa (2023) use 30-minute
-windows.
+unlikely to explain the gap. Intraday studies measure Bitcoin's reaction to Fed news in
+short windows around the statement and press conference (Karau, 2023); Benigno
+and Rosa (2023) use 30-minute windows.
 A daily move adds many hours of unrelated trading, so a short-lived reaction may
 be too small to see, and one that reverses within the day would not appear in a
 5 p.m. price at all. We use one exchange's price, so venue-specific moves are not averaged

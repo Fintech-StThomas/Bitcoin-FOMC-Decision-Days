@@ -26,7 +26,11 @@ INPUT FILES
                   (Download -> CSV). Columns: observation_date (or DATE), CBBTCUSD.
                   Do NOT redistribute: Coinbase data on FRED may not be reproduced
                   without permission. Record the download date in the README.
-  decisions.csv - one row per Fed policy action, built by Yuepheng. Columns:
+  decisions.csv - one row per scheduled FOMC statement, plus unscheduled meetings
+                  and canceled scheduled meetings (built from the Fed's pages).
+                  Notation votes (2020-03-19, 03-23, 03-31, 08-27; 2025-08-22)
+                  are not listed; none falls on a decision or comparison day,
+                  or on the day before one, under +-7 or +-14 or --window 2. Columns:
                     date      YYYY-MM-DD (statement date; day 2 of two-day meetings)
                     type      scheduled | unscheduled | canceled
                     source    link to the Fed archive page

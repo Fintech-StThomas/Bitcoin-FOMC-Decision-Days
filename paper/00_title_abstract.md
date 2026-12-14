@@ -15,7 +15,8 @@ and one week after. Decision-day moves averaged 2.69%, against 2.90% on comparis
 days. The mean gap is −0.22 percentage points (95% CI: −1.00 to 0.57), so we
 cannot distinguish decision days from nearby days; the interval rules out an
 average increase larger than about 0.6 points. The conclusion holds for a two-day
-window and for comparison days two weeks away. Because we use daily prices, we
+window and for comparison days two weeks away, although with the latter the
+mean gap turns slightly positive. Because we use daily prices, we
 cannot separate the Fed's statement from other news released the same day, and
 we cannot see moves that reverse within the day.
 

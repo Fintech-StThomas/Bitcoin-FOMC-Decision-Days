@@ -228,7 +228,7 @@ Pyo and Lee (2020) is still closed access (OpenAlex: `oa_status: closed`).
    Ibañez (2018) for evidence of no effect at lower frequency or for monetary news. Together they explain why our
    daily test can be inconclusive even if a short-lived intraday effect exists. Kroner, Mohammed and Vega
    (2026) can be cited as an SSRN working paper (abstract only so far), and the "since 2021" claim should be dropped.
-2. **Daily vs. intraday:** Kroner et al. and Karau find effects lasting about 30–60 minutes. A
+2. **Daily vs. intraday:** Kroner et al. find reactions lasting up to about 30 minutes; Karau measures volatility in fixed windows around the statement and press conference (up to about 100 minutes) rather than estimating how long effects last. A
    24-hour 5 p.m. PT move adds about 23 hours of other news. This is worth one sentence in Section 4 as a reason for low power.
 3. **Press-conference regime:** 12 decision days (2016–2018) had no press conference. One possible check is
    the mean gap for press-conference meetings (67) vs. others (12), or 2019–2025 only. The sample of 12 is small, so this should be presented as descriptive.
