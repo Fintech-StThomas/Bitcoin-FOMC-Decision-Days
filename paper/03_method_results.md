@@ -20,7 +20,8 @@ out.
 
 Because FRED records prices at 5 p.m. Pacific and FOMC statements are released
 at 2:00 p.m. Eastern (11:00 a.m. Pacific), the decision-day move includes the
-statement, the press conference and about six hours of trading. A reaction that
+statement, the press conference (held after every meeting from 2019 and after
+every other meeting before that) and about six hours of trading. A reaction that
 continues overnight falls into the next day, which Section 4 examines.
 
 For each scheduled decision on date *D*, we compare its move with the moves on

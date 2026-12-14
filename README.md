@@ -19,6 +19,7 @@ Every task is open to anyone on the team.
 | `make_figure1.py` | Figure 1: gap per meeting, line at zero |
 | `fetch_prices.py` | Downloads the FRED prices and logs date, rows and a fingerprint |
 | `check_decisions.py` | Catches typos and gaps in `decisions.csv` |
+| `release_overlaps.py` | Counts decision and comparison days with CPI or jobs-report releases (Section 4.3) |
 | `robustness_extras.py` | Wilcoxon test, trimmed mean and period split quoted in Section 4 |
 | `check_numbers.py` | Flags numbers in `paper/*.md` not found in `output/` (constants in `paper/number_allowlist.txt`) |
 | `requirements.txt` | Python packages: `pip install -r requirements.txt` |

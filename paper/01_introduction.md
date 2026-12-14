@@ -21,20 +21,27 @@ scheduled FOMC announcements, a pattern standard asset-pricing theory struggles
 to explain. Whether Bitcoin behaves in a similar way is less clear, and the
 evidence depends on the time window studied.
 
-Two daily-data studies find links between Fed announcements and crypto prices.
-Pyo and Lee (2020) test whether FOMC and other macroeconomic announcements
-affect Bitcoin prices, using daily data and indicator variables for announcement
-days. Corbet et al. (2020) study the volatility of 58 digital assets around
-eight Fed rate and quantitative-easing announcements from 2013 to 2017 using
-EGARCH models. They find that currency-type assets such as Bitcoin were the
-group most exposed to policy spillovers.
+Studies with daily data reach mixed conclusions. Pyo and Lee (2020) test
+whether FOMC and other macroeconomic announcements affect Bitcoin prices, using
+daily data and indicator variables for announcement days. Corbet et al. (2020)
+study the volatility of 58 digital assets over the 50 days after each of eight
+Fed rate and quantitative-easing announcements from 2013 to 2017, using EGARCH
+models. They find that currency-type assets such as Bitcoin were the group most
+exposed to policy spillovers. In contrast, Vidal-Tomás and Ibañez (2018) run a
+daily event study of major central-bank policy actions from 2011 to 2017 and
+find that Bitcoin does not respond to monetary policy news, although it does
+respond to its own news, such as exchange hacks.
 
-High-frequency studies reach mixed conclusions. Using a 30-minute window around
-announcements from 2017 to 2022, Benigno and Rosa (2023) find that Bitcoin,
-unlike stocks, bonds, the dollar and gold, shows a weak and mostly insignificant
-response to monetary policy news. Among the macroeconomic releases they study, only CPI has a significant
+High-frequency studies find clearer reactions in volatility than in returns.
+Using a 30-minute window around announcements from 2017 to 2022, Benigno and
+Rosa (2023) find that Bitcoin's returns, unlike those of stocks, gold and
+exchange rates, show a weak and mostly insignificant response to monetary
+policy news. Among the macroeconomic releases they study, only CPI has a significant
 effect. They also note that daily-window studies have much larger standard
-errors. In contrast, Kroner, Mohammed and Vega (2026) find that volatility,
+errors. In contrast, Karau (2023), whose comparison is closest to ours, finds
+that Bitcoin's realized volatility in short windows around FOMC statements and
+press conferences from 2014 to 2021 is higher than in the same windows on days
+without monetary news. Kroner, Mohammed and Vega (2026) find that volatility,
 trading volume and bid-ask spreads in crypto markets jump at U.S. monetary
 policy, inflation and labor market announcements and stay elevated for up to
 30 minutes. Crypto prices react more like U.S. equities than like currencies or
