@@ -25,7 +25,7 @@
 11:00  file=03_method_results.md context=a.m.   the same release time in Pacific time, 11:00 a.m.
 58     file=01_introduction.md context=digital   literature fact: Corbet et al. (2020) study 58 digital assets
 50     file=01_introduction.md context=days      literature fact: Corbet et al. (2020) use a 50-day announcement period
-30     context=minute   literature fact: Benigno and Rosa (2023) use a 30-minute window (Sections 1.2, 4.3)
+30     file=01_introduction.md context=minute   literature fact: Benigno and Rosa (2023) use a 30-minute window (Section 1.2)
 7      file=04_robustness_conclusion.md before=±   comparison offset "±7 days" (caption and Table 2 labels)
 14     file=04_robustness_conclusion.md before=±   second comparison offset "±14" (Section 4.2)
 24     file=01_introduction.md context=hours   literature fact: Lucca and Moench (2015), 24 hours before FOMC announcements

@@ -26,6 +26,7 @@ Title, abstract, tables, figures, references and appendix don't count.
 - [x] Abstract is 100–150 words (139) and gives: question, dates, N, comparison, gap, interval, one limitation.
 - [x] Every number in the text matches `output/table1_*.csv` from the **final** run (same date and price file).
 - [ ] `python check_numbers.py output/` reports 0 unmatched numbers.
+- [ ] After any rerun, recheck by hand the two results allowlisted in `paper/number_allowlist.txt` (−0.24 and 2.90 in Section 4.2).
 - [ ] N is the same in the abstract, Section 2's table, Table 1 and the slides.
 - [ ] Table 1 and Figure 1 have titles, units (% or percentage points) and notes, and are referred to in the text.
 - [ ] The sensitivity check is reported, and the text says whether the conclusion changes.
