@@ -38,7 +38,7 @@ one week after (2016–2025).
 2. Download prices: `python fetch_prices.py`, or by hand from https://fred.stlouisfed.org/series/CBBTCUSD
    (Download → CSV, save as `data/CBBTCUSD.csv`, then `python fetch_prices.py --log-only`).
    This logs the download date in `data/download_log.txt`. Check the dates file: `python check_decisions.py data/decisions.csv`.
-3. Run the automated checks: `python -m pytest -q tests` (18 should pass).
+3. Run the automated checks: `python -m pytest -q tests` (38 should pass).
    Then check the worked example:
    `python fomc_gap_analysis.py --example`  (should print "YES")
 4. Full run:

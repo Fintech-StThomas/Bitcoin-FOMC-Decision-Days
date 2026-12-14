@@ -12,23 +12,31 @@ Section 2's table comes from describe_sample.py, so run it with
 
 WHAT IS CHECKED
   Every number in the paper text and tables, except:
-    - HTML comments <!-- -->, [bracketed placeholders], the YAML header
+    - HTML comments <!-- -->, the YAML header, and bracketed placeholders that
+      contain letters ("[Month Year]", "[date]"); numeric brackets such as
+      "[−1.00, 0.57]" are checked
     - URLs and DOIs; the reference list (paper/05_references.md)
     - heading numbers ("## 3.1 ...") and "Section 2", "Table 1", "Figure 1"
     - years 2000-2030 and dates written with a month name ("March 17-18", "September 4, 2020")
-  Formatting is ignored: unicode minus (−), thousands commas (3,651), "%" and "pp".
+  Thousands commas (3,651), "%" and "pp" (also attached: "0.22pp") are formatting.
+  A number with any other attached suffix ("1.5x", "79th") is not checked; it is
+  listed in a warning line instead, so nothing is skipped silently.
 
 MATCHING RULES
   1. A number with a unit (%, pp, point(s)) or decimals matches if any output value,
-     rounded to the number's displayed decimals, equals it. Absolute values are
-     compared, so "−0.22" and "0.22 points" both match -0.2156.
+     rounded half-up to the number's displayed decimals, equals it (0.125 -> 0.13).
   2. A bare whole number with no unit (79, 33, 158) is a count: it must equal an
      output value exactly; 78.6 does not match 79.
   3. Derived forms, only for rows of a Table 1 file ("Statistic,Value") whose
      statistic starts with "Share": share x 100 (0.4177 -> 42%) and share x N,
      with N from "Meetings used (N)" (0.4177 x 79 = 33 meetings).
   4. Numbers listed in paper/number_allowlist.txt (fixed constants such as 5 p.m.)
-     are accepted.
+     are accepted. Entries can be scoped: "5 context=p.m." only accepts a 5 that is
+     followed by "p.m.", "58 file=01_introduction.md" only one in that section.
+  Signs: a number written with a minus (- or −) only matches a negative output
+  value, and one written with "+" only a positive one, so "−0.22" matches -0.2156
+  but "+0.22" does not. An unsigned number matches either sign ("a decrease of
+  about 1 point" matches -1.0037), because the prose often carries the sign.
   Summary files (Table 1, text output) are searched before row-level files (one row
   per meeting, e.g. matched_days_*.csv). Row-level files hold thousands of values,
   so a two-decimal number can match one by chance: the summary line counts those
@@ -38,6 +46,7 @@ MATCHING RULES
 import argparse
 import re
 import sys
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 import pandas as pd
@@ -48,10 +57,13 @@ MONTHS = ("January|February|March|April|May|June|July|August|September|"
           "October|November|December")
 NUMBER = re.compile(
     r"(?<![\w.,:])"                      # not part of a word, decimal or time
-    r"([-−]?)"                           # sign (ignored when matching)
+    r"([-−+]?)"                          # sign: -, − or +
     r"(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?"  # 3,651 or 3651, optional decimals
-    r"(?![\w:])(?!\.\d)"
-    r"(\s*(?:%|pp\b|percentage points?\b|points?\b))?")
+    r"(?!\.\d)"
+    r"(pp\b|(?![\w:])\s*(?:%|pp\b|percentage points?\b|points?\b))?"  # unit
+    r"(?![\w:])")
+# a number with letters attached that are not a unit ("1.5x", "79th"): not checked, warned
+ATTACHED = re.compile(r"(?<![\w.,:])[-−+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?!pp\b)[A-Za-z]+\w*")
 TIME = re.compile(r"(?<![\w.])\d{1,2}:\d{2}(?!\d)")
 
 
@@ -69,7 +81,7 @@ def clean_paper(text):
     text = re.sub(r"\A---\n.*?\n---", blank, text, flags=re.S)        # YAML header
     text = re.sub(r"<!--.*?-->", blank, text, flags=re.S)             # comments
     text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)              # [link](url) -> link
-    text = re.sub(r"\[[^\]]*\]", blank, text)                         # [placeholders]
+    text = re.sub(r"\[[^\]]*[A-Za-z][^\]]*\]", blank, text)           # [placeholders] with letters
     text = re.sub(r"https?://\S+|\bdoi:\s*\S+|\b10\.\d{4,}/\S+", spaces, text)
     text = re.sub(r"^(#+\s*)\d+(?:\.\d+)*\.?", r"\1", text, flags=re.M)  # heading numbers
     text = re.sub(r"\b(?:Sections?|Tables?|Figures?)\s+\d+(?:\.\d+)*", spaces, text)
@@ -79,31 +91,50 @@ def clean_paper(text):
 
 
 def parse_number(m):
-    """Return (shown text, value, decimals, has_unit) for a NUMBER match."""
+    """Return (shown text, value, decimals, has_unit, sign) for a NUMBER match.
+    sign is -1 (written with - or −), +1 (written with +) or 0 (unsigned)."""
     digits, decimals, unit = m.group(2).replace(",", ""), m.group(3) or "", m.group(4)
-    return (m.group(0).strip(), float(digits + decimals), max(len(decimals) - 1, 0),
-            bool(unit))
+    sign = {"": 0, "+": 1}.get(m.group(1), -1)
+    return (" ".join(m.group(0).split()), float(digits + decimals),
+            max(len(decimals) - 1, 0), bool(unit), sign)
+
+
+def line_of(text, pos):
+    return text.count("\n", 0, pos) + 1
 
 
 def paper_numbers(text):
-    """Yield (line number, shown text, key, value, decimals, has_unit) for one section."""
-    for i, line in enumerate(clean_paper(text).splitlines(), 1):
-        for m in TIME.finditer(line):
-            yield i, m.group(0), m.group(0), None, 0, False
-        line = TIME.sub(" ", line)
-        for m in NUMBER.finditer(line):
-            shown, value, dp, unit = parse_number(m)
-            if dp == 0 and 2000 <= value <= 2030 and "," not in m.group(2):
-                continue                                              # a year
-            key = m.group(2).replace(",", "") + (m.group(3) or "")
-            yield i, shown, key, value, dp, unit
+    """Yield (line, shown, key, value, decimals, has_unit, sign, after) for one section.
+    `after` is the text that follows the number's digits, used by allowlist contexts.
+    The whole section is scanned at once, so a unit on the next line ("about 1\npoint")
+    still counts."""
+    text = clean_paper(text)
+    found = [(m.start(), m.group(0), m.group(0), None, 0, False, 0, text[m.end():])
+             for m in TIME.finditer(text)]
+    text = TIME.sub(lambda m: " " * len(m.group(0)), text)            # keep offsets
+    for m in NUMBER.finditer(text):
+        shown, value, dp, unit, sign = parse_number(m)
+        if dp == 0 and 2000 <= value <= 2030 and "," not in m.group(2) and not sign:
+            continue                                                  # a year
+        key = m.group(2).replace(",", "") + (m.group(3) or "")
+        end = m.end(3) if m.group(3) else m.end(2)
+        found.append((m.start(), shown, key, value, dp, unit, sign, text[end:]))
+    for pos, *rest in sorted(found, key=lambda r: r[0]):
+        yield (line_of(text, pos), *rest)
+
+
+def attached_suffixes(text):
+    """Return [(line, shown)] for numbers with a non-unit suffix attached ("1.5x")."""
+    text = clean_paper(text)
+    return [(line_of(text, m.start()), m.group(0)) for m in ATTACHED.finditer(text)]
 
 
 def text_values(text):
     text = re.sub(r"\d{4}-\d{2}-\d{2}", " ", text)                    # ISO dates
     text = TIME.sub(" ", text)
-    return [float(m.group(0).replace(",", "")) for m in re.finditer(
-        r"(?<![\w.])(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)", text)]
+    return [float(m.group(0).replace(",", "").replace("−", "-")) for m in re.finditer(
+        r"(?<![\w.])[-−]?(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)",
+        text)]
 
 
 def csv_values(path):
@@ -111,6 +142,8 @@ def csv_values(path):
     df = pd.read_csv(path)
     values = []
     for col in df.columns:
+        if pd.api.types.is_bool_dtype(df[col]):
+            continue                                                  # True/False is not 1/0
         values += pd.to_numeric(df[col], errors="coerce").dropna().tolist()
     if list(df.columns) == ["Statistic", "Value"]:                   # Table 1: derived forms
         stat = dict(zip(df["Statistic"], pd.to_numeric(df["Value"], errors="coerce")))
@@ -124,7 +157,7 @@ def csv_values(path):
 
 
 def output_values(paths):
-    """Return {file name: (values, is_row_level)}, summary files first."""
+    """Return {file path: (values, is_row_level)}, summary files first."""
     files = []
     for p in map(Path, paths):
         if p.is_dir():
@@ -136,34 +169,69 @@ def output_values(paths):
     out = {}
     for f in files:
         try:
-            out[f.name] = (csv_values(f) if f.suffix == ".csv"
+            out[str(f)] = (csv_values(f) if f.suffix == ".csv"
                            else (text_values(f.read_text()), False))
         except (pd.errors.EmptyDataError, pd.errors.ParserError, UnicodeDecodeError):
-            out[f.name] = (text_values(f.read_text(errors="ignore")), False)
+            out[str(f)] = (text_values(f.read_text(errors="ignore")), False)
     return dict(sorted(out.items(), key=lambda kv: kv[1][1]))
 
 
 def load_allowlist(path):
-    """One entry per line: number, then the reason. Lines starting with # are comments."""
-    allowed = {}
+    """Return a list of allowlist entries (dicts with number, file, context, reason).
+
+    One entry per line: NUMBER [file=NAME.md] [context=WORD] reason. Lines starting
+    with # are comments. file= limits the entry to one paper section; context=
+    requires the number to be followed directly by WORD (after spaces or a hyphen),
+    e.g. "5 context=p.m." or "30 context=minute" (matches "30-minute")."""
+    allowed = []
     if path and Path(path).exists():
         for line in Path(path).read_text().splitlines():
-            if line.strip() and not line.lstrip().startswith("#"):
-                number, _, reason = line.strip().partition(" ")
-                allowed[number.replace(",", "")] = reason.strip()
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            tokens = line.split()
+            entry = {"number": tokens[0].replace(",", ""), "file": None, "context": None}
+            rest = tokens[1:]
+            while rest and rest[0].startswith(("file=", "context=")):
+                name, _, value = rest.pop(0).partition("=")
+                entry[name] = value
+            entry["reason"] = " ".join(rest)
+            allowed.append(entry)
     return allowed
 
 
-def find_match(value, dp, unit, outputs):
-    """Return the name of the first output file with a matching value, else None."""
-    target = f"{abs(value):.{dp}f}"
+def allow_reason(key, section, after, allowed):
+    """Return the reason of the first allowlist entry that covers this number, else None."""
+    for e in allowed:
+        if e["number"] != key or (e["file"] and e["file"] != section):
+            continue
+        if e["context"]:
+            pattern = r"[\s\-–]*" + re.escape(e["context"])
+            if e["context"][-1].isalnum():
+                pattern += r"(?!\w)"
+            if not re.match(pattern, after):
+                continue
+        return e["reason"] or "allowlisted"
+    return None
+
+
+def rounded(v, dp):
+    """Round |v| half-up to dp decimals (0.125 -> 0.13)."""
+    return Decimal(repr(abs(float(v)))).quantize(Decimal(1).scaleb(-dp), rounding=ROUND_HALF_UP)
+
+
+def find_match(value, dp, unit, outputs, sign=0):
+    """Return the path of the first output file with a matching value, else None.
+    sign -1 needs a negative output value, +1 a positive one, 0 accepts either."""
+    target = Decimal(repr(value)).quantize(Decimal(1).scaleb(-dp), rounding=ROUND_HALF_UP)
     exact = dp == 0 and not unit
     for name, (values, _) in outputs.items():
         for v in values:
+            if (sign < 0 and not v < 0) or (sign > 0 and not v > 0):
+                continue
             if exact:
                 if abs(abs(v) - value) < 1e-9:
                     return name
-            elif f"{abs(v):.{dp}f}" == target:
+            elif rounded(v, dp) == target:
                 return name
     return None
 
@@ -176,16 +244,24 @@ def check(paper_dir, outputs, allowed):
             continue
         text = f.read_text()
         raw = text.splitlines()
-        for i, shown, key, value, dp, unit in paper_numbers(text):
-            if key in allowed:
-                status, source = "allowlisted", allowed[key]
+        for i, shown, key, value, dp, unit, sign, after in paper_numbers(text):
+            reason = allow_reason(key, f.name, after, allowed)
+            if reason:
+                status, source = "allowlisted", reason
             elif value is None:
                 status, source = "unmatched", None
             else:
-                source = find_match(value, dp, unit, outputs)
+                source = find_match(value, dp, unit, outputs, sign)
                 status = "matched" if source else "unmatched"
             results.append((f.name, i, shown, raw[i - 1].strip(), status, source))
     return results
+
+
+def suffix_warnings(paper_dir):
+    """Return [(section, line, shown)] for numbers skipped because of an attached suffix."""
+    return [(f.name, i, shown)
+            for f in sorted(Path(paper_dir).glob("*.md")) if f.name not in SKIP_FILES
+            for i, shown in attached_suffixes(f.read_text())]
 
 
 def main(argv=None):
@@ -201,6 +277,9 @@ def main(argv=None):
     if not outputs:
         print("Warning: no output files found; every number will be unmatched.")
     results = check(a.paper, outputs, load_allowlist(a.allowlist))
+    for section, i, shown in suffix_warnings(a.paper):
+        print(f"Warning: {section} line {i}: {shown!r} has an attached suffix and was "
+              f"not checked (write the unit separately or check it by hand)")
 
     for section in dict.fromkeys(r[0] for r in results):
         rows = [r for r in results if r[0] == section]

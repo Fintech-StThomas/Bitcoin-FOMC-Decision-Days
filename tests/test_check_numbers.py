@@ -18,6 +18,7 @@ TABLE1 = """Statistic,Value
 Meetings used (N),79.0
 Mean gap (pp),-0.21559277448901282
 95% CI lower (pp),-1.0036894015941176
+95% CI upper (pp),0.5725038526160918
 Share of meetings with positive gap,0.4177215189873418
 """
 
@@ -36,17 +37,22 @@ class TestCheckNumbers(unittest.TestCase):
         (self.out / "table1.csv").write_text(TABLE1)
         self.allow = root / "allow.txt"
         self.allow.write_text("# comment line\n5   FRED's 5 p.m. price time\n2:00  release time\n")
+        self.scoped = root / "scoped.txt"
+        self.scoped.write_text("5 context=p.m.  price time\n"
+                               "30 context=minute  literature window\n"
+                               "58 file=01_introduction.md  literature fact\n")
 
     def tearDown(self):
         self.tmp.cleanup()
 
-    def run_check(self, text):
-        (self.paper / "03_method_results.md").write_text(text)
+    def run_check(self, text, allow=None, name="03_method_results.md"):
+        (self.paper / name).write_text(text)
         outputs = cn.output_values([self.out])
-        return cn.check(self.paper, outputs, cn.load_allowlist(self.allow))
+        return cn.check(self.paper, outputs, cn.load_allowlist(allow or self.allow))
 
-    def statuses(self, text):
-        return {shown: status for _, _, shown, _, status, _ in self.run_check(text)}
+    def statuses(self, text, allow=None, name="03_method_results.md"):
+        return {shown: status for _, _, shown, _, status, _
+                in self.run_check(text, allow, name)}
 
     def test_rounding_match(self):
         s = self.statuses("The mean gap is −0.22 pp, about 0.2 points, not 0.23 pp.")
@@ -106,6 +112,72 @@ class TestCheckNumbers(unittest.TestCase):
     def test_references_skipped(self):
         (self.paper / "05_references.md").write_text("Lucca (2015). Journal, 70(1), 329–371.\n")
         self.assertEqual(self.run_check("Nothing here."), [])
+
+    def test_signs_must_agree(self):
+        # the review's example: Table 1 has mean -0.2156 and CI -1.0037 to 0.5725
+        s = self.statuses("The mean gap is +0.22 pp (95% CI: −0.57 to 1.00).")
+        self.assertEqual(s["+0.22 pp"], "unmatched")
+        self.assertEqual(s["−0.57"], "unmatched")
+        args = [str(self.out), "--paper", str(self.paper), "--allowlist", str(self.allow)]
+        self.assertEqual(cn.main(args), 1)
+
+    def test_explicit_signs_match_same_sign(self):
+        s = self.statuses("The mean gap is −0.22 pp (CI: -1.00 to +0.57).")
+        self.assertEqual(set(s.values()), {"matched"})
+
+    def test_unsigned_accepts_either_sign_and_unit_on_next_line(self):
+        s = self.statuses("It rules out a decrease larger than about 1\npoint, or 0.22 pp.")
+        self.assertEqual(s, {"1 point": "matched", "0.22 pp": "matched"})
+
+    def test_scoped_allowlist(self):
+        s = self.statuses("Prices at 5 p.m. over a 30-minute window; 5 days; 30 days; 58 assets.",
+                          allow=self.scoped)
+        self.assertEqual(s["5"], "unmatched")       # the 5 in "5 days"
+        self.assertEqual(s["58"], "unmatched")      # wrong section
+        results = self.run_check("Prices at 5 p.m. over a 30-minute window; 5 days; 30 days.",
+                                 allow=self.scoped)
+        got = [(shown, status) for _, _, shown, _, status, _ in results]
+        self.assertEqual(got, [("5", "allowlisted"), ("30", "allowlisted"),
+                               ("5", "unmatched"), ("30", "unmatched")])
+        s = self.statuses("They study 58 digital assets.", allow=self.scoped,
+                          name="01_introduction.md")
+        self.assertEqual(s["58"], "allowlisted")
+
+    def test_numeric_brackets_checked(self):
+        self.assertEqual(numbers("CI [−1.00, 0.57] and [Month Year] and [date 9]."),
+                         ["−1.00", "0.57"])
+        s = self.statuses("CI [−1.00, 9.99].")
+        self.assertEqual(s, {"−1.00": "matched", "9.99": "unmatched"})
+
+    def test_attached_units_and_warnings(self):
+        s = self.statuses("The gap is −0.22pp, 42%, about 1.5x, the 79th meeting.")
+        self.assertEqual(s, {"−0.22pp": "matched", "42%": "matched"})
+        self.assertEqual([shown for _, shown in cn.attached_suffixes(
+            "The gap is −0.22pp, about 1.5x, the 79th meeting.")], ["1.5x", "79th"])
+        warned = cn.suffix_warnings(self.paper)
+        self.assertEqual([w[2] for w in warned], ["1.5x", "79th"])
+
+    def test_outputs_keyed_by_full_path(self):
+        for sub, value in (("a", "1.23"), ("b", "4.56")):
+            (self.out / sub).mkdir()
+            (self.out / sub / "same.txt").write_text(f"value {value}\n")
+        outputs = cn.output_values([self.out / "a", self.out / "b"])
+        self.assertEqual(len(outputs), 2)   # same file name, both kept
+        (self.paper / "03_method_results.md").write_text("Values 1.23 and 4.56.")
+        res = cn.check(self.paper, outputs, [])
+        self.assertEqual([r[4] for r in res], ["matched", "matched"])
+
+    def test_boolean_columns_not_numbers(self):
+        (self.out / "rows.csv").write_text("decision_date,included,gap_pp\n"
+                                           "2016-01-27,True,2.5\n2016-03-16,False,3.5\n")
+        values, row_level = cn.csv_values(self.out / "rows.csv")
+        self.assertTrue(row_level)
+        self.assertEqual(sorted(values), [2.5, 3.5])
+
+    def test_round_half_up(self):
+        (self.out / "half.txt").write_text("x 0.125 y 2.675\n")
+        s = self.statuses("Values 0.13 and 2.68, not 0.12.")
+        self.assertEqual(s, {"0.13": "matched", "2.68": "matched", "0.12": "unmatched"})
 
 
 if __name__ == "__main__":
