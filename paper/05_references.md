@@ -6,9 +6,9 @@
 
 Benigno, G., & Rosa, C. (2023). *The Bitcoin–macro disconnect* (Staff Report No. 1052). Federal Reserve Bank of New York.
 
-Board of Governors of the Federal Reserve System. (n.d.). *Meeting calendars, statements, and minutes* and *FOMC historical materials*. Retrieved [date], from https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+Board of Governors of the Federal Reserve System. (n.d.). *Meeting calendars, statements, and minutes* and *FOMC historical materials*. Retrieved December 14, 2026, from https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
 
-Coinbase. (n.d.). *Coinbase Bitcoin* [CBBTCUSD]. Retrieved [date] from FRED, Federal Reserve Bank of St. Louis, https://fred.stlouisfed.org/series/CBBTCUSD
+Coinbase. (n.d.). *Coinbase Bitcoin* [CBBTCUSD]. Retrieved December 13, 2026, from FRED, Federal Reserve Bank of St. Louis, https://fred.stlouisfed.org/series/CBBTCUSD
 
 Corbet, S., Larkin, C., Lucey, B., Meegan, A., & Yarovaya, L. (2020). Cryptocurrency reaction to FOMC announcements: Evidence of heterogeneity based on blockchain stack position. *Journal of Financial Stability, 46*, 100706. https://doi.org/10.1016/j.jfs.2019.100706
 

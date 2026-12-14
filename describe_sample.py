@@ -29,6 +29,9 @@ def main():
     daily = prices.reindex(dates).pct_change(fill_method=None).abs().mul(100).iloc[1:]
     matched = pd.read_csv(data / "matched_days.csv")
     sample = matched.loc[matched["included"]]
+    show(f"Calendar days 2016-2025: {len(daily):,}")
+    weekdays = pd.to_datetime(sample["decision_date"]).dt.day_name().value_counts()
+    show("Decision weekdays:", ", ".join(f"{day} {n}" for day, n in weekdays.items()))
     show("Dates without a daily move:", daily.index[daily.isna()].strftime("%Y-%m-%d").tolist())
     show("Annual medians (%)")
     show(daily.groupby(daily.index.year).median().round(2))

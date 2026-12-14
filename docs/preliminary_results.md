@@ -1,10 +1,12 @@
-# Preliminary results (2026-12-13)
+# Main results (confirmed 2026-12-14)
 
-**Status: PRELIMINARY.** Computed from Nikhil's `data/matched_days.csv`, which
-uses his own FOMC calendar. Final numbers come from rerunning
-`fomc_gap_analysis.py` with Yuepheng's `decisions.csv`, after
-`compare_matched.py` shows that the two independently built files agree.
-Prices were downloaded from FRED on 2026-12-13 (see `data/download_log.txt`).
+**Status: CONFIRMED.** First computed on 2026-12-13 from Nikhil's
+`data/matched_days.csv`. On 2026-12-14 the analysis was rerun with Yuepheng's
+completed `data/decisions.csv`, built separately from the Fed's pages;
+`compare_matched.py` shows the two files agree on all 79 meetings, so no number
+below changed. Two-day window: mean gap −0.24 pp (95% CI −1.40 to 0.93, p = 0.69).
+Comparison days ±14: mean gap +0.29 pp (95% CI −0.38 to 0.97, p = 0.39).
+Figure: `output/figure1.png` (final; same data as `figure1_preliminary.png`).
 
 ## Main result (one-day window, comparison days ±7)
 

@@ -1,15 +1,22 @@
 ---
 title: "Do Bitcoin Prices Move More on Fed Decision Days? Evidence from Scheduled FOMC Statements, 2016–2025"
 author: "Yuepheng Yang, Nikhil Jangir, Cole Pawlenty, Jacob Moreno"
-date: "[Month Year]"
+date: "December 2026"
 ---
 
-<!-- Owner: Yuepheng. Write the abstract LAST, after all numbers are final. -->
+<!-- Owner: Yuepheng. AI-assisted draft (Claude, 2026-12-14) from the final run;
+     Yuepheng to check. 100–150 words. -->
 
-**Abstract.** [100–150 words. Include each of the following, one clause each:
-(1) the question; (2) the dates, 2016–2025; (3) the number of usable decisions, N;
-(4) the comparison: same weekday one week before and after;
-(5) the estimated mean gap and its 95% interval;
-(6) one limitation, e.g., daily prices cannot separate the Fed from other same-day news.]
+**Abstract.** We ask whether Bitcoin's price moves more on days when the Federal
+Open Market Committee releases a scheduled policy statement. Using daily Coinbase
+prices from FRED for 2016–2025, we compare the absolute daily move on each of 79
+scheduled decision days with the average move on the same weekday one week before
+and one week after. Decision-day moves averaged 2.69%, against 2.90% on comparison
+days. The mean gap is −0.22 percentage points (95% CI: −1.00 to 0.57), so we
+cannot distinguish decision days from nearby days; the interval rules out an
+average increase larger than about 0.6 points. The conclusion holds for a two-day
+window and for comparison days two weeks away. Because we use daily prices, we
+cannot separate the Fed's statement from other news released the same day, and
+we cannot see moves that reverse within the day.
 
 **Keywords:** Bitcoin; FOMC; monetary policy announcements; volatility; event study

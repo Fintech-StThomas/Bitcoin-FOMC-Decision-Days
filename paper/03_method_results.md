@@ -3,9 +3,9 @@
 <!-- Owner: Cole. Target: about 1¼ pages (~600 words, excluding Table 1).
      Bracketed items [ ] come from the final run of fomc_gap_analysis.py.
      Do not type numbers by hand. Copy them from output/table1_*.csv.
-     PRELIMINARY NUMBERS (2026-12-13): computed from Nikhil's data/matched_days.csv
-     (his own FOMC calendar). Rerun with Yuepheng's decisions.csv, confirm the two
-     agree with compare_matched.py, then replace any number that changes. -->
+     CONFIRMED 2026-12-14: rerun with Yuepheng's completed decisions.csv;
+     compare_matched.py shows it agrees with Nikhil's matched file on all 79 sets,
+     so no number changed. SD of gaps (3.52) is now in Table 1's CSV. -->
 
 ## 3.1 Measure and comparison
 

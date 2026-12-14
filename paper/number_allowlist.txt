@@ -12,3 +12,4 @@
 11:00  the same release time in Pacific time, 11:00 a.m.
 58     literature fact: Corbet et al. (2020) study 58 digital assets (Section 1.2, not our result)
 30     literature fact: Benigno and Rosa (2023) use a 30-minute window (Section 1.2, not our result)
+14     second comparison offset in days (D - 14, D + 14), set by --offset 14 (Section 4.2)
