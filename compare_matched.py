@@ -1,13 +1,12 @@
 """
 Independent check: compare two matched-days files row by row.
 
-Owner: Cole Pawlenty (independent check of Nikhil's matched_days.csv)
 
 USAGE
   1) Build your own matched file from the raw prices:
        python fomc_gap_analysis.py --prices data/CBBTCUSD.csv --decisions data/decisions.csv
      -> output/matched_days_offset7_window1_2016-2025.csv
-  2) Compare it with Nikhil's file:
+  2) Compare it with the second, independently built file:
        python compare_matched.py output/matched_days_offset7_window1_2016-2025.csv \
                                  data/matched_days.csv --out output/check_report.md
 
@@ -77,7 +76,7 @@ def compare(mine, theirs, tol):
         for d, c, a, b in diffs:
             lines.append(f"| {d} | {c} | {a} | {b} |")
     ok = not (diffs or only_mine or only_theirs)
-    lines.append("\n**Result: files agree.**" if ok else "\n**Result: differences found. Resolve each one with Nikhil and log the cause.**")
+    lines.append("\n**Result: files agree.**" if ok else "\n**Result: differences found. Resolve each one and log the cause.**")
     return ok, "\n".join(lines)
 
 

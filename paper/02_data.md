@@ -1,6 +1,6 @@
 # 2. Data and sample
 
-<!-- Nikhil. Preliminary sample from data/matched_days.csv. Repeat the comparison when Yuepheng completes data/decisions.csv. -->
+<!-- Target: about 1¼ pages. Final: the matched sample is confirmed by two independently compiled calendars (data/matched_days.csv and data/decisions.csv). -->
 
 ## 2.1 Bitcoin prices
 
@@ -55,6 +55,7 @@ therefore produced a negative gap of 8.01 percentage points.
 
 We checked the six March 2016 example prices against FRED's published table.
 Separate downloads confirmed the September 2020 gap and the prices around
-the November 2024 and December 2025 decisions. Using the same preliminary
-calendar, two calculations agreed on all 79 sets. Independent confirmation
-of the full statement calendar remains pending.
+the November 2024 and December 2025 decisions. We compiled the statement
+calendar twice, independently, from the Federal Reserve's pages. The two
+calendars agree on all 79 dates, and two separate calculations of the moves and
+gaps agree on all 79 sets.

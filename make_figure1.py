@@ -1,7 +1,7 @@
 """
 Figure 1: one gap per FOMC decision, with a horizontal line at zero.
 
-Starter for Jacob. Reads the matched-days file written by fomc_gap_analysis.py.
+Reads the matched-days file written by fomc_gap_analysis.py.
 
 USAGE
   python make_figure1.py output/matched_days_offset7_window1_2016-2025.csv

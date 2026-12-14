@@ -1,30 +1,64 @@
-# 1. Introduction, related literature and hypothesis
+# 1. Introduction
 
-<!-- Owner: Yuepheng. Target: about 1¼ pages (~600 words).
-     Sources: docs/literature_candidates.md. Read each paper before citing it. -->
+<!-- Target: about 1¼ pages (~600 words). Every claim about a paper below was
+     checked against its abstract or open full text (see docs/literature_candidates.md). -->
 
 ## 1.1 Question and motivation
 
-[Why investors care about the size of a daily move on a known date: risk
-management, leverage, position sizing. State the question in one sentence.]
+Scheduled Federal Open Market Committee (FOMC) decisions are among the few
+market-moving events whose dates are known months in advance. For a Bitcoin
+investor, that predictability matters: if prices swing more on decision days,
+a trader can reduce leverage, widen stop-loss limits or delay a large purchase
+ahead of time. If they do not, Fed days need no special treatment. We ask a
+simple question: **did Bitcoin's price move more on scheduled FOMC decision
+days than on comparable days without a decision, from 2016 to 2025?**
 
 ## 1.2 Related literature
 
-[Compare at least three papers on time window, measure and finding.
-Suggested: Pyo and Lee (2020), daily data; Benigno and Rosa (2023), intraday,
-finds a disconnect; Corbet et al. (2020), volatility. Optionally add Kroner,
-Mohammed and Vega (2026) if the original is found, which reports growing
-sensitivity since 2021. Use Lucca and Moench (2015) for the point that FOMC days
-are special for risky assets.]
+FOMC days are special for traditional risky assets. Lucca and Moench (2015) show
+that U.S. stocks earned large average excess returns in the 24 hours before
+scheduled FOMC announcements, a pattern standard asset-pricing theory struggles
+to explain. Whether Bitcoin behaves in a similar way is less clear, and the
+evidence depends on the time window studied.
+
+Two daily-data studies find links between Fed announcements and crypto prices.
+Pyo and Lee (2020) test whether FOMC and other macroeconomic announcements
+affect Bitcoin prices, using daily data and indicator variables for announcement
+days. Corbet et al. (2020) study the volatility of 58 digital assets around
+eight Fed rate and quantitative-easing announcements from 2013 to 2017 using
+EGARCH models. They find that currency-type assets such as Bitcoin were the
+group most exposed to policy spillovers.
+
+High-frequency studies reach mixed conclusions. Using a 30-minute window around
+announcements from 2017 to 2022, Benigno and Rosa (2023) find that Bitcoin,
+unlike stocks, bonds, the dollar and gold, shows a weak and mostly insignificant
+response to monetary policy news. Among the macroeconomic releases they study, only CPI has a significant
+effect. They also note that daily-window studies have much larger standard
+errors. In contrast, Kroner, Mohammed and Vega (2026) find that volatility,
+trading volume and bid-ask spreads in crypto markets jump at U.S. monetary
+policy, inflation and labor market announcements and stay elevated for up to
+30 minutes. Crypto prices react more like U.S. equities than like currencies or
+commodities, and the authors suggest that this transmission has strengthened in
+recent years.
 
 ## 1.3 What this study adds
 
-[A decade of scheduled decisions (2016–2025), a simple same-weekday comparison
-anyone can reproduce from public data, and a focus on the size of moves rather
-than their direction.]
+We take the perspective of an investor who holds Bitcoin over a full day rather
+than for 30 minutes. Our sample covers all 79 scheduled FOMC decisions from 2016
+to 2025, including the 2022–2023 tightening cycle and the period after U.S. spot
+Bitcoin ETFs launched, neither of which the daily studies above cover. We study
+the *size* of daily moves rather than their direction, and we compare each
+decision day with the same weekday one week before and one week after. This
+design needs no model of expected returns and can be reproduced from free public
+data in a few lines of code.
 
 ## 1.4 Hypothesis
 
-[Prediction: Bitcoin moves more on decision days because announcements can change
-expectations about interest rates and the appeal of risky assets. Note that the
-data could also show a smaller move or no difference.]
+If Bitcoin trades as a risk asset that responds to interest-rate news, as
+Corbet et al. (2020) and Kroner, Mohammed and Vega (2026) suggest, its absolute
+daily move should be larger on decision days than on comparison days. We
+therefore expect a positive gap. Two considerations point the other way. First,
+Benigno and Rosa (2023) find little reaction at all. Second, even a real reaction
+that lasts 30 minutes may be small compared with Bitcoin's typical daily swing
+of two to three percent, so it may not show up at the daily frequency. A gap
+near zero is therefore a plausible outcome, and we report it as such.

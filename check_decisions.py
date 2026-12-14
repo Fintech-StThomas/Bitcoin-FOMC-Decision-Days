@@ -1,8 +1,7 @@
 """
 Sanity-check data/decisions.csv before it is used.
 
-Helps Yuepheng (who builds the file) and Nikhil (who checks it against the
-Fed archive). It does NOT replace checking the dates against the Fed's website;
+Use it whenever the file changes. It does NOT replace checking the dates against the Fed's website;
 it catches typos and gaps.
 
 USAGE

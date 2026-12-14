@@ -1,25 +1,31 @@
 # AI-use note (team submission, draft)
 
-<!-- Draft started by Cole from docs/ai_use_log.md. Each member adds the tools and
-     tasks they used. Keep it brief (half a page) and factual. -->
+<!-- Drafted from docs/ai_use_log.md. Add any tools or uses missing below, and
+     confirm each "how we checked" entry is true before submitting. Keep it to
+     about half a page. -->
 
-**Tools used:** Claude (Anthropic), [other tools teammates used, e.g., ChatGPT, Gemini, GitHub Copilot].
+**Tools used:** Claude (Anthropic); OpenAI Codex; [add any others].
 
 **What AI helped with**
 
 | Task | Tool | How we checked the output |
 |---|---|---|
-| Reviewing the research design (timing of the daily price vs. the announcement, exclusion rules, choice of sensitivity check) | Claude | Discussed as a team. Confirmed the FRED observation time and the Fed's statement time on the source websites. [Confirm.] |
-| Writing the analysis script (`fomc_gap_analysis.py`) and the comparison tool | Claude | Reproduced the hand-calculated March 2016 example (gap −0.14 pp). Checked a two-day-window meeting by hand. 13 automated tests. Jacob reran everything from a clean copy. [Confirm after rerun.] |
-| Searching for related literature | Claude | Confirmed each paper exists. Team members read [list] before citing. One suggested source, "Yang and Wang (2026)", could not be found and was [removed / replaced]. |
-| Drafting text for Section 3 and the paper skeleton | Claude | Rewritten and edited by the section owner. All numbers are taken from the script output, not typed by hand. |
-| Building the shared GitHub repository, README and checklists | Claude | Reviewed by the team. |
-| [Teammates' uses: e.g., building decisions.csv, drafting the introduction, slides] | [ ] | [ ] |
+| Reviewing the research design (timing of the daily price vs. the announcement, exclusion rules, sensitivity checks) | Claude | Discussed as a team. Confirmed the FRED observation time and the Fed's 2 p.m. statement time on the source websites. [Confirm.] |
+| Writing the analysis, comparison, download and checking scripts | Claude | Reproduced the hand-calculated March 2016 example (gap −0.14 pp); 18 automated tests; three matched sets recomputed with separate code. |
+| Building the matched sample and data section | OpenAI Codex | An independently written script and a separately compiled calendar gave identical results for all 79 meetings. |
+| Compiling the FOMC statement calendar (`data/decisions.csv`) | Claude | Each date taken from federalreserve.gov calendar pages; matches the independently compiled calendar on all 79 dates. |
+| Searching and summarizing related literature | Claude | Each paper's existence and details confirmed on the publisher, SSRN or RePEc. One suggested source, "Yang and Wang (2026)", could not be found and was not cited. [Add which team members read which papers.] |
+| Drafting paper text (introduction, method, robustness, conclusion, abstract) and slide notes | Claude | [Describe how the team reviewed and rewrote these sections.] All numbers come from the script output, not typed by hand. |
+| Setting up the shared GitHub repository, README and checklists | Claude | Reviewed by the team. |
 
-**What AI did not do:** choose the research question, decide the final design,
-or produce any number we did not regenerate from the data ourselves. Every
-claim and result in the paper was checked by a team member, as described above.
+**What AI did not do:** choose the research question or produce any number we did
+not regenerate from the data ourselves. [Confirm, and add anything else.]
 
-**Examples of AI suggestions we corrected or rejected:** [Pick two or three from
-`docs/ai_use_log.md`, e.g., the unfindable citation; the placeholder standard
-deviation of 3.0 pp replaced with the observed value.]
+**Examples of AI output we corrected or rejected:**
+- A citation suggested early on ("Yang and Wang, 2026") could not be found and was dropped.
+- A first price download covered only five years (FRED's default range). The file
+  fingerprint did not match the logged download, so it was replaced before use.
+- A placeholder standard deviation (3.0 pp) in the power calculation was replaced with
+  the observed value (3.52 pp).
+- A secondary summary claimed one paper found rising sensitivity "since 2021". The
+  original abstract does not say this, so the paper says "in recent years" instead.

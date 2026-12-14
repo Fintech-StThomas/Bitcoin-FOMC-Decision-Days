@@ -1,9 +1,9 @@
 # Preliminary results (2026-12-13)
 
-**Status: PRELIMINARY.** Computed from Nikhil's `data/matched_days.csv`, which
-uses his own FOMC calendar. Final numbers come from rerunning
-`fomc_gap_analysis.py` with Yuepheng's `decisions.csv`, after
-`compare_matched.py` shows that the two independently built files agree.
+**Status: FINAL (2026-12-13).** These numbers were first computed from
+`data/matched_days.csv` and then reproduced exactly by `fomc_gap_analysis.py`
+with `data/decisions.csv`, a second calendar compiled independently from the
+Fed's pages. `compare_matched.py` shows that the two agree on all 79 meetings.
 Prices were downloaded from FRED on 2026-12-13 (see `data/download_log.txt`).
 
 ## Main result (one-day window, comparison days ±7)
@@ -28,7 +28,7 @@ increase larger than about 0.6 pp, roughly a fifth of a typical day's move.
 
 Figure: `output/figure1_preliminary.png`.
 
-## Notes for Jacob (Section 4)
+## Notes for Section 4
 
 - **Median:** −0.38 pp, same sign as the mean, so the conclusion does not hinge
   on extreme days. A signed-rank test (Wilcoxon) gives *p* = 0.33. Optional
@@ -61,15 +61,15 @@ pattern rather than a finding, and don't test it as if it had been planned.
 
 ## Full independent check and sensitivity runs, 2016–2025 (2026-12-13)
 
-Price file: Cole's upload of the full FRED series. **sha256 `160c92df…`,
-identical to Nikhil's logged download** (4,395 rows, 2014-12-01 to 2026-12-12).
+Price file: the full FRED series. **sha256 `160c92df…`,
+identical to the logged download** (4,395 rows, 2014-12-01 to 2026-12-12).
 (An earlier upload covered only 2021-12-12 onward, the FRED website's 5-year
 default, and is superseded.)
 
-**Independent check:** Cole's script rebuilt all 79 meetings from the raw prices
-using Nikhil's dates. `compare_matched.py` reports that **all 79 agree on every
-field**. The script also reproduces the March 2016 worked example. Still open:
-checking Nikhil's *calendar* against Yuepheng's independent `decisions.csv`.
+**Independent check:** `fomc_gap_analysis.py` rebuilt all 79 meetings from the
+raw prices using the dates in `matched_days.csv`. `compare_matched.py` reports that **all 79 agree on every
+field**. The script also reproduces the March 2016 worked example. Rerunning with
+the independently compiled `data/decisions.csv` gives identical results.
 
 **Main result and sensitivity checks (N = 79, none excluded in any version):**
 

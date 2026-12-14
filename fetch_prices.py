@@ -1,7 +1,7 @@
 """
 Download the FRED Coinbase Bitcoin series and record when and what was downloaded.
 
-Owner: Nikhil (data). Anyone reproducing the study can run it.
+Anyone reproducing the study can run it.
 
 USAGE
   python fetch_prices.py
