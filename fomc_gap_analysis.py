@@ -1,13 +1,12 @@
 """
 Bitcoin moves on FOMC decision days vs. same weekday one week before/after.
 
-Owner: Cole Pawlenty (method + main results, Table 1)
 
 USAGE
   1) Check the worked example (no data needed):
        python fomc_gap_analysis.py --example
 
-  2) Full run (once Nikhil and Yuepheng share their files):
+  2) Full run:
        python fomc_gap_analysis.py --prices CBBTCUSD.csv --decisions decisions.csv
 
      Optional:

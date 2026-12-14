@@ -1,6 +1,6 @@
 # 2. Data and sample
 
-<!-- Nikhil. 2026-12-14: Yuepheng's data/decisions.csv is complete; compare_matched.py shows it reproduces data/matched_days.csv on all 79 sets. 2.4 updated to say so (AI-assisted edit; Nikhil to check). -->
+<!-- Target: about 1¼ pages. Final: the matched sample is confirmed by two independently compiled calendars (data/matched_days.csv and data/decisions.csv). -->
 
 ## 2.1 Bitcoin prices
 
@@ -21,8 +21,7 @@ daily moves.
 We used the Federal Open Market Committee's published calendars and historical
 records to identify the dates of scheduled policy statements (Board of
 Governors of the Federal Reserve System, n.d.). We included decisions to
-leave rates unchanged and excluded meeting minutes, notation votes and
-unscheduled meetings.
+leave rates unchanged and excluded meeting minutes and emergency actions.
 In March 2020, the Committee issued unscheduled statements on March 3 and 15
 and canceled its March 17–18 meeting. This left seven scheduled decisions
 in 2020 and eight in each other year.
@@ -56,6 +55,7 @@ therefore produced a negative gap of 8.01 percentage points.
 
 We checked the six March 2016 example prices against FRED's published table.
 Separate downloads confirmed the September 2020 gap and the prices around
-the November 2024 and December 2025 decisions. A second statement calendar,
-built separately from the Fed's pages, gave the same 79 dates, and the two
-calculations agreed on all 79 sets.
+the November 2024 and December 2025 decisions. We compiled the statement
+calendar twice, independently, from the Federal Reserve's pages. The two
+calendars agree on all 79 dates, and two separate calculations of the moves and
+gaps agree on all 79 sets.

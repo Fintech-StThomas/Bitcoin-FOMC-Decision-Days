@@ -42,7 +42,7 @@ MATCHING RULES
      decision_date, before_date or after_date: "April 29, 2020", "March 17–18, 2020"
      or "2020-04-29". "The biggest gap, 10.34 points on April 29, 2020" passes;
      the same 10.34 without the date does not.
-  6. One specification per paragraph: summary tables named table1_* each hold one
+  6. One specification per paragraph (each table row counts as a paragraph): summary tables named table1_* each hold one
      specification (offset, window). Among the numbers of a paragraph that match
      only table1_* files, the paragraph is assigned the table1 file that matches
      the most of them; a number that matches only a different table1 file is
@@ -122,16 +122,19 @@ def clean_paper(text):
 def paragraphs(text):
     """Return (para, dates): para[i] is the paragraph number of line i (1-based; index 0
     unused) and dates maps a paragraph number to the ISO dates written in it. Paragraphs
-    are separated by blank lines; the YAML header and comments count as blank. Only full
+    are separated by blank lines; the YAML header and comments count as blank. Each
+    Markdown table row (a line starting with "|") is its own paragraph, so a table may
+    report one specification per row. Only full
     dates count: "April 29, 2020", "March 17–18, 2020" (both days) or "2020-04-29"."""
     text = strip_hidden(text)
     para, n, prev_blank = [0], 0, True
     for line in text.split("\n"):
         is_blank = not line.strip()
-        if not is_blank and prev_blank:
+        is_table_row = line.lstrip().startswith("|")
+        if is_table_row or (not is_blank and prev_blank):
             n += 1
         para.append(n)
-        prev_blank = is_blank
+        prev_blank = is_blank or is_table_row
     dates = {}
     for m in MONTH_DATE.finditer(text):
         if m.group(3):

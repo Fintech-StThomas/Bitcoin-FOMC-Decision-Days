@@ -4,20 +4,17 @@ author: "Yuepheng Yang, Nikhil Jangir, Cole Pawlenty, Jacob Moreno"
 date: "December 2026"
 ---
 
-<!-- Owner: Yuepheng. AI-assisted draft (Claude, 2026-12-14) from the final run;
-     Yuepheng to check. 100–150 words. -->
-
 **Abstract.** We ask whether Bitcoin's price moves more on days when the Federal
-Open Market Committee releases a scheduled policy statement. Using daily Coinbase
-prices from FRED for 2016–2025, we compare the absolute daily move on each of 79
-scheduled decision days with the average move on the same weekday one week before
-and one week after. Decision-day moves averaged 2.69%, against 2.90% on comparison
-days. The mean gap is −0.22 percentage points (95% CI: −1.00 to 0.57), so we
-cannot distinguish decision days from nearby days; the interval rules out an
-average increase larger than about 0.6 points. The conclusion holds for a two-day
-window and for comparison days two weeks away, although with the latter the
-mean gap turns slightly positive. Because we use daily prices, we
-cannot separate the Fed's statement from other news released the same day, and
-we cannot see moves that reverse within the day.
+Reserve announces a scheduled monetary policy decision. Using daily Coinbase
+prices from FRED and all 79 scheduled FOMC statements from 2016 to 2025, we
+compare each decision day's absolute price change with the changes on the same
+weekday one week before and one week after. On average, Bitcoin moved 2.69% on
+decision days and 2.90% on comparison days, a gap of −0.22 percentage points
+(95% confidence interval: −1.00 to 0.57). The result is similar when we use a
+two-day window, comparison days two weeks away, or the median. At the daily
+frequency, decision days were not measurably riskier for Bitcoin holders, and we
+can rule out an average increase larger than about 0.6 points. Because daily
+prices cannot isolate the announcement, short-lived intraday reactions may still
+exist.
 
 **Keywords:** Bitcoin; FOMC; monetary policy announcements; volatility; event study

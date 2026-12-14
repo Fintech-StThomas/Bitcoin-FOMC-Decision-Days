@@ -68,10 +68,21 @@ https://doi.org/10.1111/jofi.12196
 | Main finding (to verify) | Tests FOMC and macro announcements | Bitcoin largely unresponsive except to CPI | Currency-type assets respond differently | — |
 | Sample | Check (ends by 2019) | 2017–2022 | Check (ends by 2019) | 2016–2025 |
 
-## Suggested plan for Yuepheng
-1. Read Corbet et al. (2020) and use it as the third core paper.
-2. Use Lucca & Moench (2015) in the hypothesis paragraph.
-3. Try to locate Kroner, Mohammed & Vega (2026). If found and read, it is a strong
-   fourth citation.
-4. Log the "Yang and Wang" episode in `docs/ai_use_log.md` as an AI suggestion
-   we could not verify.
+## Outcome (2026-12-13)
+
+- **Used in the paper:** Pyo & Lee (2020), Corbet et al. (2020), Benigno & Rosa
+  (2023), Lucca & Moench (2015), Kroner, Mohammed & Vega (2026).
+- **Kroner, Mohammed & Vega (2026):** original located on SSRN
+  (https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6447644, dated March 20,
+  2026). The abstract supports the paper's use: intraday jumps in volatility,
+  volume and spreads at monetary policy, inflation and labor announcements for
+  up to 30 minutes; equity-like reactions; transmission possibly strengthening
+  "in recent years". It does **not** state "since 2021", so the paper avoids that claim.
+- **Corbet et al. (2020):** checked against the open manuscript: 58 assets, 8 Fed
+  actions, 2013–2017, EGARCH. DOI confirmed on RePEc.
+- **Pyo & Lee (2020):** DOI 10.1016/j.frl.2019.101386 confirmed on RePEc; only the
+  abstract was available, so the paper cites it only for its design (daily
+  data, announcement-day indicators).
+- **Yang and Wang (2026):** never found. Not cited.
+- **Still worth doing:** someone reads at least the introduction of each paper
+  before the presentation, in case it comes up in Q&A.

@@ -1,4 +1,4 @@
-# Q&A prep: Cole (method and main results)
+# Q&A prep: method and main results
 
 Short answers to the questions most likely to come up. Learn the reasoning
 rather than memorizing the words. After the real run, replace the bracketed
@@ -26,9 +26,9 @@ nearby days. The ±14-day check (`--offset 14`) shows whether the choice of
 comparison days matters.
 
 **Why a t-test when Bitcoin returns have fat tails?**
-We test the *average of [N] meeting gaps*, not individual daily returns. With
+We test the *average of 79 meeting gaps*, not individual daily returns. With
 about 80 observations, the average is close to normally distributed even if the
-gaps are not. Because a few extreme days could still pull the mean, Jacob
+gaps are not. Because a few extreme days could still pull the mean, Section 4
 reports the median as well. If the two tell different stories, we say so.
 
 **Are the meetings independent?**
@@ -69,8 +69,8 @@ discuss this as a limitation.
 **What if your interval includes zero?**
 Then we can't tell decision days apart from comparable days *at the daily
 frequency*. The interval still tells us something: it rules out average gaps
-larger than [max(|lo|,|hi|)] points. With [N] meetings, a true gap would need to
-be about [MDE] points for us to detect it reliably.
+larger than about 0.6 points and average decreases larger than about 1 point.
+With 79 meetings, a true gap would need to be about 1.1 points for us to detect it reliably.
 
 **Why FRED's Coinbase price instead of another exchange?**
 It's free, documented, covers the whole sample, and has a stated observation
@@ -80,7 +80,7 @@ other closely, but using a single exchange is a limitation worth naming.
 **Walk us through one number in Table 1.**
 Run `python fomc_gap_analysis.py --prices data/CBBTCUSD.csv --decisions data/decisions.csv --show 2016-03-16`.
 It shows the six FRED prices, the three moves (0.39%, 0.16%, 0.21%) and the gap
-(−0.14 points). The mean gap in Table 1 is the average of [N] such gaps.
+(−0.14 points). The mean gap in Table 1 is the average of 79 such gaps.
 
 **What did AI do in your part, and what did you check?**
 AI drafted the analysis script and the method section. We verified the script

@@ -316,3 +316,12 @@ class TestSpecsAndRows(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_table_rows_are_separate_paragraphs():
+    from check_numbers import paragraphs
+    text = "Intro line\n\n| a | b |\n|---|---|\n| 1 | 2 |\n| 3 | 4 |\nAfter table\n"
+    para, _ = paragraphs(text)
+    rows = [para[i] for i in (3, 5, 6)]
+    assert len(set(rows)) == 3
+    assert para[7] not in rows

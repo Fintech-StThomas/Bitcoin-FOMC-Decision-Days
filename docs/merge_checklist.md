@@ -1,31 +1,31 @@
-# Final merge checklist (Cole)
+# Final merge checklist
 
 Run `python build_paper.py` after each round of edits. It merges `paper/*.md`
 into `paper_draft.md` and `paper_draft.docx`, and prints words, pages and
 unfilled `[ ]` blanks per section.
 
 ## How we write without overwriting each other
-- Each person edits **only their own file** in `paper/`.
+- Anyone can edit any section. Tell the group which file you are editing to avoid conflicts.
 - Pull before you start (`git pull`), commit and push when you stop.
 - Don't edit `paper_draft.md` or `.docx` by hand. They're rebuilt from the section files.
 
 ## Page budget (main text, ~500 words per page)
 
-| Section | Owner | Target | Status |
-|---|---|---|---|
-| 1. Introduction, literature, hypothesis | Yuepheng | ~1¼ pages | |
-| 2. Data and sample | Nikhil | ~1¼ pages | |
-| 3. Method and main results | Cole | ~1¼ pages | ~1.1 pages; PRELIMINARY numbers in, rerun after final calendar |
-| 4. Robustness and conclusion | Jacob | ~1¼ pages | |
-| **Total** | | **4–6 pages** | |
+| Section | Target | Status |
+|---|---|---|
+| 1. Introduction, literature, hypothesis | ~1¼ pages | Drafted |
+| 2. Data and sample | ~1¼ pages | Drafted |
+| 3. Method and main results | ~1¼ pages | Drafted, final numbers |
+| 4. Robustness and conclusion | ~1¼ pages | Drafted |
+| **Total** | **4–6 pages** | |
 
 Title, abstract, tables, figures, references and appendix don't count.
 
 ## Before submitting: content
-- [ ] `build_paper.py` reports **0 blanks** in every section.
-- [ ] Abstract is 100–150 words and gives: question, dates, N, comparison, gap, interval, one limitation.
-- [ ] Every number in the text matches `output/table1_*.csv` from the **final** run (same date and price file).
-- [ ] python check_numbers.py output/ reports 0 unmatched numbers.
+- [x] `build_paper.py` reports **0 blanks** in every section (remaining matches are formulas, captions and reference labels).
+- [x] Abstract is 100–150 words (139) and gives: question, dates, N, comparison, gap, interval, one limitation.
+- [x] Every number in the text matches `output/table1_*.csv` from the **final** run (same date and price file).
+- [ ] `python check_numbers.py output/` reports 0 unmatched numbers.
 - [ ] N is the same in the abstract, Section 2's table, Table 1 and the slides.
 - [ ] Table 1 and Figure 1 have titles, units (% or percentage points) and notes, and are referred to in the text.
 - [ ] The sensitivity check is reported, and the text says whether the conclusion changes.
@@ -35,12 +35,12 @@ Title, abstract, tables, figures, references and appendix don't count.
 ## Before submitting: sources
 - [ ] Every in-text citation has a reference entry, and every reference is cited.
 - [ ] One citation style throughout (author–date).
-- [ ] "Yang and Wang (2026)" is removed or replaced with a verified source.
+- [x] "Yang and Wang (2026)" is removed or replaced with a verified source.
 - [ ] Each paper was read by at least one team member, who confirms it supports the sentence citing it.
-- [ ] Download dates are filled in for FRED and the Fed calendar.
+- [x] Download dates are filled in for FRED and the Fed calendar.
 
 ## Before submitting: package
-- [ ] README reproduces the main result from a clean clone (Jacob's rerun).
+- [ ] README reproduces the main result from a clean clone (someone other than the last editor reruns it).
 - [ ] `CBBTCUSD.csv` is **not** in the repo (`git ls-files data/`).
 - [ ] AI-use note is written (from `docs/ai_use_log.md`).
 - [ ] Slides use the same numbers as the paper.

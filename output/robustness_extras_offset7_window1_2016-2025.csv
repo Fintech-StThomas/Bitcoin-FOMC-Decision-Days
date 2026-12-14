@@ -1,0 +1,9 @@
+Statistic,Value
+Wilcoxon signed-rank p-value,0.33078851890517524
+Mean gap without 2 largest and 2 smallest (pp),-0.2667912480662924
+t-test p-value without 2 largest and 2 smallest,0.44720301327758144
+Meetings without 2 largest and 2 smallest,75.0
+Mean gap 2016-2020 (pp),-0.5320737409364161
+Meetings 2016-2020,39.0
+Mean gap 2021-2025 (pp),0.0929761677972055
+Meetings 2021-2025,40.0
