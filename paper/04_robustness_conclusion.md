@@ -55,9 +55,15 @@ Horizontal line at zero. Axis labels: "Decision date" and "Gap (percentage point
 
 Daily prices cannot separate the Fed's statement from other news released the
 same day, and a comparison day can coincide with a CPI release, a jobs report or
-crypto-specific news. A reaction that reverses within the day would not appear
-in a 5 p.m. price; Benigno and Rosa (2023) study 30-minute windows for that
-reason. We use one exchange's price, so venue-specific moves are not averaged
+crypto-specific news. Using release dates from ALFRED (data/macro_releases.csv),
+CPI releases fell on a similar share of decision days and comparison days, and
+no decision or comparison day was a jobs-report day, so these releases are
+unlikely to explain the gap. Intraday studies measure Bitcoin's reaction to Fed news over
+windows of an hour or less (Karau, 2023); Benigno and Rosa (2023) use 30-minute
+windows.
+A daily move adds many hours of unrelated trading, so a short-lived reaction may
+be too small to see, and one that reverses within the day would not appear in a
+5 p.m. price at all. We use one exchange's price, so venue-specific moves are not averaged
 out. Finally, with 79 meetings, the study can detect an average gap of about
 1.12 points 80% of the time (Section 3.2). Smaller effects could exist without
 our being able to see them.

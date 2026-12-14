@@ -36,9 +36,14 @@ unlike stocks, gold and exchange rates, does not respond to the macroeconomic
 news they study except CPI releases. It is also unresponsive to surprises in the
 policy rate, and its response to news about the future path of policy is not
 robust. <!-- VERIFIED by AI: NY Fed Staff Report 1052, abstract and Section 1, printed p. 3; 30-minute window in equation (5), printed p. 15; team must still read -->
-The evidence is therefore mixed: a study of volatility over the weeks after
-policy changes finds a response for some assets, while a high-frequency study
-of signed returns finds almost none.
+Karau (2023) asks a question close to ours with intraday data: in narrow windows
+of under an hour around FOMC statements, Bitcoin's realized volatility is higher
+than in the same windows on days without monetary news. <!-- CHECK: read in the open working-paper version (Deutsche Bundesbank Discussion Paper 41/2021, pp. 4–5); confirm in the published JIMF version; team must still read -->
+The evidence is therefore mixed: volatility studies find a response over short
+intraday windows and, for some assets, over the weeks after policy changes, while
+a high-frequency study of signed returns finds almost none. Whether an effect
+shows up in a daily move, which also includes many hours of other news, is the
+open question we address.
 
 ## 1.3 What this study adds
 
