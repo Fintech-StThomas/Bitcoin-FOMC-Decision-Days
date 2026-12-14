@@ -33,7 +33,7 @@ one week after (2016–2025).
 
 ## Reproduce the main result
 
-1. Install Python 3 with `pandas`, `numpy` and `scipy`.
+1. Install Python 3, then `pip install -r requirements.txt` (pandas, numpy, scipy, matplotlib, pytest).
 2. Download prices: `python fetch_prices.py`, or by hand from https://fred.stlouisfed.org/series/CBBTCUSD
    (Download → CSV, save as `data/CBBTCUSD.csv`, then `python fetch_prices.py --log-only`).
    This logs the download date in `data/download_log.txt`. Check the dates file: `python check_decisions.py data/decisions.csv`.
