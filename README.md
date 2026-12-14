@@ -19,6 +19,9 @@ Every task is open to anyone on the team.
 | `make_figure1.py` | Figure 1: gap per meeting, line at zero |
 | `fetch_prices.py` | Downloads the FRED prices and logs date, rows and a fingerprint |
 | `check_decisions.py` | Catches typos and gaps in `decisions.csv` |
+| `robustness_extras.py` | Wilcoxon test, trimmed mean and period split quoted in Section 4 |
+| `check_numbers.py` | Flags numbers in `paper/*.md` not found in `output/` (constants in `paper/number_allowlist.txt`) |
+| `requirements.txt` | Python packages: `pip install -r requirements.txt` |
 | `tests/` | Automated checks (`python -m pytest -q tests`) |
 | `data/decisions.csv` | FOMC statement dates, type, source link (from federalreserve.gov) |
 | `data/matched_days.csv` | Second, independently built 79-meeting file (moves and dates only) |
@@ -27,6 +30,8 @@ Every task is open to anyone on the team.
 | `docs/independent_check.md` | Full-file comparison and three sets checked by hand |
 | `docs/preliminary_results.md` | All results, sensitivity runs and notes |
 | `docs/literature_candidates.md` | Sources checked for the literature review |
+| `docs/web_research.md` | Further sources and facts found on the web (2026-12-14), to read before citing |
+| `data/macro_releases.csv` | CPI and jobs-report release dates 2016–2025 (ALFRED vintage dates) |
 | `docs/slide_data.md`, `docs/slide_method_results.md` | Slide layouts and speaking notes |
 | `docs/qa_prep_method.md` | Likely Q&A questions on the method, with answers |
 | `docs/merge_checklist.md` | Page budget and final pre-submission checks |
@@ -35,11 +40,11 @@ Every task is open to anyone on the team.
 
 ## Reproduce the main result
 
-1. Install Python 3 with `pandas`, `numpy` and `scipy`.
+1. Install Python 3, then `pip install -r requirements.txt` (pandas, numpy, scipy, matplotlib, pytest).
 2. Download prices: `python fetch_prices.py`, or by hand from https://fred.stlouisfed.org/series/CBBTCUSD
    (Download → CSV, save as `data/CBBTCUSD.csv`, then `python fetch_prices.py --log-only`).
    This logs the download date in `data/download_log.txt`. Check the dates file: `python check_decisions.py data/decisions.csv`.
-3. Run the automated checks: `python -m pytest -q tests` (18 should pass).
+3. Run the automated checks: `python -m pytest -q tests` (48 should pass).
    Then check the worked example:
    `python fomc_gap_analysis.py --example`  (should print "YES")
 4. Full run:

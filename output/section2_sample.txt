@@ -1,0 +1,19 @@
+Calendar days 2016-2025: 3,653
+Decision weekdays: Wednesday 76, Thursday 3
+Dates without a daily move: ['2020-09-04', '2020-09-05']
+Annual medians (%)
+2016    0.80
+2017    2.44
+2018    1.81
+2019    1.53
+2020    1.48
+2021    2.40
+2022    1.45
+2023    1.01
+2024    1.37
+2025    1.11
+Name: CBBTCUSD, dtype: float64
+Group | Days | Median | Middle 50% | Maximum
+All usable days | 3,651 | 1.44% | 0.58%–3.17% | 37.41%
+Scheduled decision days | 79 | 1.60% | 0.93%–3.61% | 13.05%
+Matched comparison days | 158 | 1.77% | 0.79%–3.77% | 20.24%

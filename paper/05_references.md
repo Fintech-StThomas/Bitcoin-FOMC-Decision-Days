@@ -13,7 +13,7 @@ Coinbase. (n.d.). *Coinbase Bitcoin* [CBBTCUSD]. Retrieved December 13, 2026, fr
 
 Corbet, S., Larkin, C., Lucey, B., Meegan, A., & Yarovaya, L. (2020). Cryptocurrency reaction to FOMC announcements: Evidence of heterogeneity based on blockchain stack position. *Journal of Financial Stability, 46*, 100706. https://doi.org/10.1016/j.jfs.2019.100706
 
-Kroner, T. N., Mohammed, I., & Vega, C. (2026). *How do cryptocurrencies price economic news?* [Working paper]. Board of Governors of the Federal Reserve System. SSRN. https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6447644
+Kroner, T. N., Mohammed, I., & Vega, C. (2026). *How do cryptocurrencies price economic news?* [Working paper]. SSRN. https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6447644
 
 Lucca, D. O., & Moench, E. (2015). The pre-FOMC announcement drift. *Journal of Finance, 70*(1), 329–371. https://doi.org/10.1111/jofi.12196
 

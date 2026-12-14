@@ -38,8 +38,9 @@ errors. In contrast, Kroner, Mohammed and Vega (2026) find that volatility,
 trading volume and bid-ask spreads in crypto markets jump at U.S. monetary
 policy, inflation and labor market announcements and stay elevated for up to
 30 minutes. Crypto prices react more like U.S. equities than like currencies or
-commodities, and the authors suggest that this transmission has strengthened in
-recent years.
+commodities. Surprises that raise yields cause substantial crypto price
+declines, which the authors see as a possible strengthening of U.S. monetary
+policy transmission to the real economy in recent years.
 
 ## 1.3 What this study adds
 

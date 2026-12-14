@@ -1,7 +1,8 @@
 # 4. Robustness, limitations and conclusion
 
 <!-- Target: about 1¼ pages (~600 words, excluding Table 2 and Figure 1).
-     Numbers from output/table1_*.csv and output/matched_days_*.csv (final run). -->
+     Numbers from output/table1_*.csv, output/matched_days_*.csv and
+     output/robustness_extras_*.csv (robustness_extras.py) from the final run. -->
 
 ## 4.1 Extreme meetings and the median
 
@@ -60,9 +61,10 @@ meetings, a true mean gap smaller than about 1.1 points would be hard to detect.
 
 We also noticed, after seeing the results, that the mean gap is negative in
 2016–2020 (−0.53 points, 39 meetings) and slightly positive in 2021–2025 (+0.09,
-40 meetings). This fits the view of Kroner, Mohammed and Vega (2026) that crypto
-has become more sensitive to economic news, but we did not plan this comparison,
-neither half differs clearly from zero, and we do not treat it as a finding.
+40 meetings). This is loosely in line with Kroner, Mohammed and Vega (2026), who
+find that crypto price reactions to announcements vary over time, but
+we did not plan this comparison, neither half differs clearly from zero, and we
+do not treat it as a finding.
 
 ## 4.4 Conclusion
 
