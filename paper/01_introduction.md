@@ -23,20 +23,22 @@ than on comparable days nearby.
 Pyo and Lee (2020) ask whether FOMC and macroeconomic announcements affect
 Bitcoin prices. As Benigno and Rosa (2023) describe it, they use daily data and
 dummy variables for announcement days. <!-- CHECK: Pyo and Lee full text not opened (closed access); only the abstract was seen (it states the question but no method or finding), and the "daily data, dummy variables" description comes from Benigno and Rosa (2023), printed pp. 3–4. Confirm the method, sample period and finding before submitting. -->
-Corbet et al. (2020) study daily closing prices of 58 digital assets around
+Corbet et al. (2020) study daily closing prices of 58 digital assets after
 eight Federal Reserve rate changes and quantitative easing announcements between
-May 2013 and June 2017, using EGARCH models of volatility spillovers. <!-- VERIFIED by AI: accepted manuscript (DCU repository, doras.dcu.ie/25046), data section, printed pp. 8–9; team must still read -->
-They find that assets used mainly for payments were the most likely to show
-volatility spillovers after these announcements, while application-based tokens
-were largely unaffected. <!-- VERIFIED by AI: accepted manuscript, abstract and Section 5.1, printed pp. 10–12; team must still read -->
+May 2013 and June 2017. They use EGARCH models of volatility spillovers and treat
+the 50 days after each announcement as the announcement period. <!-- VERIFIED by AI: accepted manuscript (DCU repository, doras.dcu.ie/25046), data section, printed pp. 8–9 (50-day announcement period, p. 9); team must still read -->
+They find that assets used mainly for payments, which they call currencies,
+showed volatility spillovers after these announcements, while protocol and
+application tokens were largely unaffected. <!-- VERIFIED by AI: accepted manuscript, abstract and Section 5.1, printed pp. 10–12; team must still read -->
 Benigno and Rosa (2023) use intraday data from 2017 to 2022 and measure Bitcoin's
 return in a 30-minute window around each announcement. They find that Bitcoin,
 unlike stocks, gold and exchange rates, does not respond to the macroeconomic
 news they study except CPI releases. It is also unresponsive to surprises in the
 policy rate, and its response to news about the future path of policy is not
 robust. <!-- VERIFIED by AI: NY Fed Staff Report 1052, abstract and Section 1, printed p. 3; 30-minute window in equation (5), printed p. 15; team must still read -->
-The evidence is therefore mixed: a daily volatility study finds a response,
-while a high-frequency study of signed returns finds almost none.
+The evidence is therefore mixed: a study of volatility over the weeks after
+policy changes finds a response for some assets, while a high-frequency study
+of signed returns finds almost none.
 
 ## 1.3 What this study adds
 

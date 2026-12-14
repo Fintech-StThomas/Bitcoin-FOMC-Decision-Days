@@ -21,7 +21,8 @@ daily moves.
 We used the Federal Open Market Committee's published calendars and historical
 records to identify the dates of scheduled policy statements (Board of
 Governors of the Federal Reserve System, n.d.). We included decisions to
-leave rates unchanged and excluded meeting minutes and emergency actions.
+leave rates unchanged and excluded meeting minutes, notation votes and
+unscheduled meetings.
 In March 2020, the Committee issued unscheduled statements on March 3 and 15
 and canceled its March 17–18 meeting. This left seven scheduled decisions
 in 2020 and eight in each other year.
