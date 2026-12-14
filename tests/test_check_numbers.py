@@ -82,9 +82,9 @@ class TestCheckNumbers(unittest.TestCase):
     def test_comments_placeholders_and_dates_ignored(self):
         text = ("---\ntitle: \"Evidence, 2016–2025\"\n---\n"
                 "<!-- 12.34 in a comment -->\n"
-                "[Report 9.99 here.] See Section 4 and Table 1.\n"
+                "[Report here.] See Section 4 and Table 1.\n"
                 "## 3.1 Measure\n"
-                "On September 4, 2020 and March 17–18, from 2016 to 2025,\n"
+                "On September 4, 2020 (2020-09-04) and March 17–18, from 2016 to 2025,\n"
                 "see https://doi.org/10.1016/j.jfs.2019.100706 for details.\n")
         self.assertEqual(numbers(text), [])
 
@@ -145,7 +145,7 @@ class TestCheckNumbers(unittest.TestCase):
 
     def test_numeric_brackets_checked(self):
         self.assertEqual(numbers("CI [−1.00, 0.57] and [Month Year] and [date 9]."),
-                         ["−1.00", "0.57"])
+                         ["−1.00", "0.57", "9"])
         s = self.statuses("CI [−1.00, 9.99].")
         self.assertEqual(s, {"−1.00": "matched", "9.99": "unmatched"})
 
@@ -170,14 +170,148 @@ class TestCheckNumbers(unittest.TestCase):
     def test_boolean_columns_not_numbers(self):
         (self.out / "rows.csv").write_text("decision_date,included,gap_pp\n"
                                            "2016-01-27,True,2.5\n2016-03-16,False,3.5\n")
-        values, row_level = cn.csv_values(self.out / "rows.csv")
-        self.assertTrue(row_level)
+        values, rows = cn.csv_values(self.out / "rows.csv")
         self.assertEqual(sorted(values), [2.5, 3.5])
+        self.assertEqual(rows, [({"2016-01-27"}, [2.5], "2016-01-27"),
+                                ({"2016-03-16"}, [3.5], "2016-03-16")])
+        self.assertIsNone(cn.csv_values(self.out / "table1.csv")[1])
 
     def test_round_half_up(self):
         (self.out / "half.txt").write_text("x 0.125 y 2.675\n")
         s = self.statuses("Values 0.13 and 2.68, not 0.12.")
         self.assertEqual(s, {"0.13": "matched", "2.68": "matched", "0.12": "unmatched"})
+
+
+# Three made-up Table 1 specifications and one made-up row-level file, laid out like
+# the real outputs. 0.2201 is one meeting's gap (2019-07-31) and -0.5713 is the
+# two-day median: the reviewer's sentence combined these by chance.
+SPECS = {
+    "table1_offset7_window1_2016-2025.csv": {
+        "Meetings used (N)": 79.0, "Mean gap (pp)": -0.2156, "95% CI lower (pp)": -1.0037,
+        "95% CI upper (pp)": 0.5725, "Median gap (pp)": -0.3768,
+        "Share of meetings with positive gap": 0.4177},
+    "table1_offset7_window2_2016-2025.csv": {
+        "Meetings used (N)": 79.0, "Mean gap (pp)": -0.2412, "95% CI lower (pp)": -1.4011,
+        "95% CI upper (pp)": 0.9312, "Median gap (pp)": -0.5713, "p-value (two-sided)": 0.6871},
+    "table1_offset14_window1_2016-2025.csv": {
+        "Meetings used (N)": 79.0, "Mean gap (pp)": 0.2911, "95% CI lower (pp)": -0.3812,
+        "95% CI upper (pp)": 0.9655, "Median gap (pp)": -0.0912},
+}
+MATCHED_DAYS = """decision_date,before_date,after_date,decision_move_pct,comparison_avg_pct,gap_pp,included
+2019-07-31,2019-07-17,2019-08-14,1.4433,1.2232,0.2201,True
+2020-04-29,2020-04-15,2020-05-13,13.0512,2.7100,10.3412,True
+"""
+
+
+class TestSpecsAndRows(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        self.paper, self.out = root / "paper", root / "output"
+        self.paper.mkdir()
+        self.out.mkdir()
+        for name, stats in SPECS.items():
+            rows = "".join(f'"{k}",{v}\n' for k, v in stats.items())
+            (self.out / name).write_text("Statistic,Value\n" + rows)
+        (self.out / "matched_days_offset14_window1_2016-2025.csv").write_text(MATCHED_DAYS)
+        (self.out / "section2_sample.txt").write_text("Decision days | 79 | 13.05%\n")
+        self.allow = root / "allow.txt"
+        self.allow.write_text("95 context=%  confidence level\n")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_check(self, text, name="03_method_results.md"):
+        (self.paper / name).write_text(text)
+        return cn.check(self.paper, cn.output_values([self.out]),
+                        cn.load_allowlist(self.allow))
+
+    def statuses(self, text):
+        return {shown: status for _, _, shown, _, status, _ in self.run_check(text)}
+
+    def test_reviewer_case_unmatched(self):
+        res = self.run_check("The mean gap is +0.22 pp (95% CI −0.57 to 1.00).\n")
+        got = {r[2]: r[4:] for r in res}
+        self.assertEqual(got["+0.22 pp"][0], "unmatched")      # a row value, no date
+        self.assertIn("2019-07-31", got["+0.22 pp"][1])
+        self.assertEqual(got["−0.57"][0], "unmatched")         # another specification
+        self.assertEqual(got["−0.57"][1], "matches table1_offset7_window2_2016-2025 only; "
+                                          "paragraph uses table1_offset7_window1_2016-2025")
+        self.assertEqual(got["1.00"][0], "matched")
+        args = [str(self.out), "--paper", str(self.paper), "--allowlist", str(self.allow)]
+        self.assertEqual(cn.main(args), 1)
+
+    def test_row_level_needs_date_in_paragraph(self):
+        for text in ("The biggest gap, 10.34 points on April 29, 2020, was an outlier.",
+                     "The biggest gap, 10.34 points on April 29,\n2020, was an outlier.",
+                     "The biggest gap (2020-04-29) was 10.34 points.",
+                     "Its comparison day, April 15, 2020, gave a gap of 10.34 points."):
+            self.assertEqual(self.statuses(text)["10.34 points"], "matched", text)
+        for text in ("The biggest gap was 10.34 points.",
+                     "The biggest gap, 10.34 points on July 31, 2019.",   # another row's date
+                     "On April 29, 2020 markets fell.\n\nThe gap was 10.34 points."):
+            self.assertEqual(self.statuses(text)["10.34 points"], "unmatched", text)
+        s = self.statuses("On July 31, 2019 the gap was +0.22 pp.")
+        self.assertEqual(s["+0.22 pp"], "matched")
+
+    def test_one_specification_per_paragraph(self):
+        s = self.statuses("The mean is −0.22 (95% CI: −1.00 to 0.57); the median is −0.57.")
+        self.assertEqual(s["−0.57"], "unmatched")
+        self.assertEqual({s[k] for k in ("−0.22", "−1.00", "0.57")}, {"matched"})
+        s = self.statuses("The mean is −0.22 and the median −0.38.\n\n"
+                          "With two-day moves the mean is −0.24 and the median −0.57.\n\n"
+                          "Two weeks away the mean is +0.29 (−0.38 to 0.97).")
+        self.assertEqual(set(s.values()), {"matched"})
+        # a number also found in a non-table1 summary file is not affected
+        s = self.statuses("Of 79 meetings, the mean gap was +0.29 and the largest move 13.05%.")
+        self.assertEqual(set(s.values()), {"matched"})
+
+    def test_brackets_with_digits_are_checked(self):
+        self.assertEqual(numbers("A [Month Year] note and [date] here."), [])
+        self.assertEqual(numbers("CI [−9.99 pp, 9.99 pp] and [CI: 8.88 to 7.77]."),
+                         ["−9.99 pp", "9.99 pp", "8.88", "7.77"])
+        s = self.statuses("CI [−9.99 pp, 9.99 pp] and [CI: −1.00 to 0.57].")
+        self.assertEqual(s, {"−9.99 pp": "unmatched", "9.99 pp": "unmatched",
+                             "−1.00": "matched", "0.57": "matched"})
+
+    def test_allowlist_sign_must_agree(self):
+        s = self.statuses("A 95% interval, not a −95% or +95% one.")
+        self.assertEqual(s, {"95%": "allowlisted", "−95%": "unmatched", "+95%": "unmatched"})
+        self.allow.write_text("−7 context=days  a signed constant\n")
+        s = self.statuses("Shift by −7 days, not 7 days.")
+        self.assertEqual(s, {"−7": "allowlisted", "7": "unmatched"})
+
+    def test_allowlist_before_context(self):
+        self.allow.write_text("100 before=× context=.  percent\n7 before=*D*−  offset\n")
+        res = self.run_check("> move = |x − 1| × 100.\n\n*D* − 7 days, 7 meetings, "
+                             "100 meetings, D − 7.")
+        self.assertEqual([(r[2], r[4]) for r in res],
+                         [("1", "unmatched"), ("100", "allowlisted"), ("7", "allowlisted"),
+                          ("7", "unmatched"), ("100", "unmatched"), ("7", "unmatched")])
+
+    def test_repo_allowlist_section3(self):
+        # the real allowlist: Section 3's formulas pass, other 7s and 100s do not
+        allowed = cn.load_allowlist(cn.ROOT / "paper" / "number_allowlist.txt")
+        (self.paper / "03_method_results.md").write_text(
+            "> move(*d*) = | P(*d*) / P(*d* − 1) − 1 | × 100.\n\n"
+            "the moves on\n*D* − 7 and *D* + 7:\n\n"
+            "> gap = move(*D*) − ½ [ move(*D* − 7) + move(*D* + 7) ].\n\n"
+            "We dropped 7 meetings out of 100 meetings, or −7 and +7.\n")
+        res = cn.check(self.paper, {}, allowed)
+        self.assertEqual([r[4] for r in res if r[1] < 8], ["allowlisted"] * 7)
+        self.assertEqual([(r[2], r[4]) for r in res if r[1] == 8],
+                         [("7", "unmatched"), ("100", "unmatched"),
+                          ("−7", "unmatched"), ("+7", "unmatched")])
+
+    def test_number_before_colon_is_checked(self):
+        # "D + 7:" ends a phrase; it used to be skipped as if it were a time
+        self.assertEqual(numbers("Compare D − 7 and D + 7: then at 7:30 a.m."), ["7", "7", "7:30"])
+
+    def test_paragraph_dates(self):
+        para, dates = cn.paragraphs("<!-- May 1, 2020 -->\nOn March 17–18, 2020 and\n"
+                                    "2021-01-27.\n\nNo full date: March 3.\n")
+        self.assertEqual(para[2:6], [1, 1, 1, 2])
+        self.assertEqual(dates, {1: {"2020-03-17", "2020-03-18", "2021-01-27"}})
 
 
 if __name__ == "__main__":
