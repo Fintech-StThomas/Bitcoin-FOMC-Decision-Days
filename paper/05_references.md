@@ -16,7 +16,7 @@ Lucca, D. O., & Moench, E. (2015). The pre-FOMC announcement drift. *Journal of 
 
 Oefele, N. (2025). One year of bitcoin spot ETPs: A brief market and fund flow analysis. *Economics Letters, 250*, 112304. https://doi.org/10.1016/j.econlet.2025.112304
 
-Pyo, S., & Lee, J. (2020). Do FOMC and macroeconomic announcements affect Bitcoin prices? *Finance Research Letters, 37*, [article number]. [Add DOI.]
+Pyo, S., & Lee, J. (2020). Do FOMC and macroeconomic announcements affect Bitcoin prices? *Finance Research Letters, 37*, 101386. https://doi.org/10.1016/j.frl.2019.101386
 
 <!-- Optional, only if the original is found and read:
 Kroner, T. N., Mohammed, I. S., & Vega, C. (2026). How do cryptocurrencies price economic news? Federal Reserve Board. [Add series, number and URL.] -->
