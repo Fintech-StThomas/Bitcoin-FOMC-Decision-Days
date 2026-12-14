@@ -18,7 +18,7 @@ def overlaps(decisions, releases, offset=7):
     d = pd.to_datetime(decisions.loc[decisions["type"].str.strip().str.lower() == "scheduled", "date"])
     comparison = pd.concat([d - pd.Timedelta(days=offset), d + pd.Timedelta(days=offset)])
     dates = {name: set(pd.to_datetime(g["date"])) for name, g in releases.groupby("release")}
-    cpi, jobs = dates.get("CPI", set()), dates.get("Employment Situation", set())
+    cpi, jobs = dates["CPI"], dates["Employment Situation"]  # fail loudly if a label changes
     return {
         "Decision days": len(d),
         "Comparison days": len(comparison),
@@ -32,7 +32,7 @@ def overlaps(decisions, releases, offset=7):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--offset", type=int, default=7)
-    ap.add_argument("--outdir", default="output")
+    ap.add_argument("--outdir", default=str(ROOT / "output"))
     a = ap.parse_args()
     result = overlaps(pd.read_csv(ROOT / "data" / "decisions.csv"),
                       pd.read_csv(ROOT / "data" / "macro_releases.csv"), a.offset)

@@ -60,8 +60,8 @@ reactions that intraday studies detect (Karau, 2023; Kroner, Mohammed and Vega,
 macroeconomic releases, which makes the benchmark noisier. Using release dates
 from ALFRED (Federal Reserve Bank of St. Louis, n.d.), CPI reports came out on
 7 of the 79 decision days and 13 of the 158 comparison days, a similar share,
-and no decision or comparison day had a jobs report, so these releases do not
-tilt the comparison. Third, we use one exchange's price. Prices on major
+and no decision or comparison day had a jobs report (these usually come out on
+Fridays), so these releases do not tilt the comparison. Third, we use one exchange's price. Prices on major
 exchanges move closely together, but we do not test this. Finally, with 79
 meetings, a true mean gap smaller than about 1.1 points would be hard to detect.
 

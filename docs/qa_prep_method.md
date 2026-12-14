@@ -66,7 +66,9 @@ sample were holds, so dropping them would also shrink the sample a lot.
 **Can you say the Fed *caused* bigger moves?**
 No. We show an association. Other news can land on decision days, and a
 comparison day could coincide with a CPI release or a crypto-specific event. We
-discuss this as a limitation.
+discuss this as a limitation. CPI fell on 7 of 79 decision days and 13 of 158
+comparison days, a similar share, and jobs reports (usually released on Fridays) never
+fell on either.
 
 **What if your interval includes zero?**
 Then we can't tell decision days apart from comparable days *at the daily

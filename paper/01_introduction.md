@@ -30,9 +30,9 @@ models. They find that currency-type assets such as Bitcoin were the group most
 exposed to policy spillovers. In contrast, Vidal-Tomás and Ibañez (2018) run a
 daily event study of major central-bank policy actions from 2011 to 2017 and
 find that Bitcoin does not respond to monetary policy news, although it does
-respond to its own news, such as exchange hacks.
+respond to negative news about Bitcoin itself.
 
-High-frequency studies find clearer reactions in volatility than in returns.
+High-frequency studies find consistent volatility reactions but mixed evidence on returns.
 Using a 30-minute window around announcements from 2017 to 2022, Benigno and
 Rosa (2023) find that Bitcoin's returns, unlike those of stocks, gold and
 exchange rates, show a weak and mostly insignificant response to monetary
