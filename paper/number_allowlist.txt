@@ -32,3 +32,14 @@
 30     file=01_introduction.md context=minutes   literature fact: 30-minute windows in Benigno and Rosa (2023) and Kroner et al. (2026)
 −0.24  file=04_robustness_conclusion.md context=points   two-day mean gap (table1_offset7_window2), in a paragraph that also reports the ±14 result
 2.90   file=04_robustness_conclusion.md before=versus   main-spec comparison average (table1_offset7_window1), compared with the ±14 value
+100    file=04_robustness_conclusion.md context=times   realized volatility is 100 x sqrt(sum of squared returns), a unit convention
+10     file=04_robustness_conclusion.md before=from context=minutes   intraday window starts 10 minutes before the statement (Karau, 2023; intraday_check.py WINDOWS)
+30     file=04_robustness_conclusion.md before=to context=minutes   intraday window ends 30 minutes after the statement (Kroner et al., 2026; intraday_check.py WINDOWS)
+60     file=04_robustness_conclusion.md before=to context=minutes   Karau (2023) window runs to 60 minutes after the press conference starts
+1:50   file=04_robustness_conclusion.md before=:   window start, 10 minutes before 2:00 p.m. (Table 3 labels)
+2:30   file=04_robustness_conclusion.md context=p.m.   window end, 30 minutes after 2:00 p.m. (Table 3 label)
+3:30   file=04_robustness_conclusion.md context=p.m.   window end covering the press conference (Table 3 label)
+10:00  file=04_robustness_conclusion.md context=a.m.   placebo window start
+10:00  file=04_robustness_conclusion.md before=Placebo:   placebo window start (Table 3 label)
+10:40  file=04_robustness_conclusion.md context=a.m.   placebo window end (Table 3 label)
+1:50   file=04_robustness_conclusion.md before=the   window start in the Table 3 notes

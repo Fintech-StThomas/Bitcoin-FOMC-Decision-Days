@@ -58,7 +58,9 @@ Bitcoin ETFs launched, neither of which the daily studies above cover. We study
 the *size* of daily moves rather than their direction, and we compare each
 decision day with the same weekday one week before and one week after. This
 design needs no model of expected returns and can be reproduced from free public
-data in a few lines of code.
+data in a few lines of code. Finally, we apply the same comparison to one-minute
+prices around each statement, which lets us connect our daily answer to the
+intraday studies.
 
 ## 1.4 Hypothesis
 

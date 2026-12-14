@@ -9,7 +9,9 @@ Board of Governors of the Federal Reserve System. (n.d.). *Meeting calendars, st
 
 Board of Governors of the Federal Reserve System. (2020, March 3). *Federal Reserve issues FOMC statement* [Press release]. https://www.federalreserve.gov/newsevents/pressreleases/monetary20200303a.htm
 
-Coinbase. (n.d.). *Coinbase Bitcoin* [CBBTCUSD]. Retrieved December 13, 2026, from FRED, Federal Reserve Bank of St. Louis, https://fred.stlouisfed.org/series/CBBTCUSD
+Coinbase. (n.d.-a). *Coinbase Bitcoin* [CBBTCUSD]. Retrieved December 13, 2026, from FRED, Federal Reserve Bank of St. Louis, https://fred.stlouisfed.org/series/CBBTCUSD
+
+Coinbase. (n.d.-b). *Coinbase Exchange market data: BTC-USD one-minute candles* [Public API]. Retrieved December 14, 2026, from https://api.exchange.coinbase.com/products/BTC-USD/candles
 
 Corbet, S., Larkin, C., Lucey, B., Meegan, A., & Yarovaya, L. (2020). Cryptocurrency reaction to FOMC announcements: Evidence of heterogeneity based on blockchain stack position. *Journal of Financial Stability, 46*, 100706. https://doi.org/10.1016/j.jfs.2019.100706
 
