@@ -11,10 +11,9 @@ compare each decision day's absolute price change with the changes on the same
 weekday one week before and after. Bitcoin moved 2.69% on decision days and 2.90%
 on comparison days, a gap of −0.22 percentage points (95% confidence interval:
 −1.00 to 0.57), which rules out an average increase larger than about 0.6 points.
-Intervals from a two-day window and from comparison days two weeks away also
-include zero. One-minute prices show a different pattern within the day:
-volatility rises in the 40 minutes around the statement, at 38 of 40 meetings
-since 2021. Fed decisions bring a short burst of Bitcoin volatility that does not
-make the daily move larger.
+Two sensitivity checks also include zero. Within the day, one-minute prices show higher volatility in the 40
+minutes around the statement (gap 0.39 points; interval 0.18 to 0.60), while
+full-day volatility is not clearly higher. Scheduled Fed decisions are thus
+associated with a short burst of volatility, not a larger daily move.
 
 **Keywords:** Bitcoin; FOMC; monetary policy announcements; volatility; event study

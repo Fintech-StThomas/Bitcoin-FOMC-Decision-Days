@@ -4,22 +4,30 @@
     python intraday_check.py             # compute output/intraday_check.csv
 
 Data: Coinbase Exchange public BTC-USD 1-minute candles (the same exchange as FRED's
-CBBTCUSD), one file per "FRED day" (5 p.m. Pacific the day before to 5 p.m. Pacific),
+CBBTCUSD), one file per day running from 5 p.m. Pacific local time (PDT in summer) the
+day before to 5 p.m. Pacific local time; FRED states its reading as 5 p.m. PST, so in
+summer the full-day window here starts and ends one hour earlier than FRED's day,
 for every scheduled decision in data/decisions.csv and its +-7-day comparison days.
 Raw candles go to data/intraday/ (git-ignored: Coinbase data may not be redistributed);
 only summary statistics are written to output/.
 
 Design: the paper's own comparison, at minute resolution. For each window, the measure on
 the decision day minus the average of the same clock-time window one week before and one
-week after. Windows are set from the literature before looking at intraday data:
-  -10 to +30 minutes around 2:00 p.m. Eastern (Kroner, Mohammed and Vega, 2026: up to 30
-      minutes; Karau, 2023: from 10 minutes before the statement)
-  -10 to +90 minutes (adds the press conference, which starts at 2:30 p.m.)
-  10:00-10:40 a.m. Eastern on the same days (placebo: no announcement)
-  the full FRED day (5-minute returns)
+week after. The two announcement windows were set from the literature before looking
+at the one-minute data:
+  -10 to +30 minutes around 2:00 p.m. Eastern (starts 10 minutes before the statement,
+      as in Karau, 2023; ends 30 minutes after, as in Kroner, Mohammed and Vega, 2026)
+  -10 to +90 minutes (Karau's window for meetings with a press conference, which starts
+      at 2:30 p.m.; before 2019 only every other meeting had one)
+  10:00-10:40 a.m. Eastern on the same days (placebo: no announcement; chosen by us, and
+      moved from 9:50-10:30 after a first exploratory run)
+  the full day (5-minute returns)
 Measures: realized volatility = 100 * sqrt(sum of squared 1-minute log returns) (5-minute
 for the full day); absolute return over the window (%); traded volume (BTC).
-A minute without trades carries the last price forward (zero return).
+The price at minute t is the open of the candle that starts at t (Coinbase time stamps
+mark the start of each minute), so a window from t0 to t1 uses prices at exactly t0..t1.
+Coinbase returns a candle for every minute, including zero-volume minutes; each file must
+hold the full 1500 minutes fetched, or the script stops.
 """
 
 import argparse
@@ -75,20 +83,23 @@ def fetch(days, raw_dir):
             else:
                 raise RuntimeError(f"could not fetch {url}")
             time.sleep(0.25)
+        if len({r[0] for r in rows}) != 1500:
+            raise RuntimeError(f"{day:%Y-%m-%d}: expected 1500 minutes, got {len(rows)}")
         out.write_text(json.dumps(rows))
         print("saved", out.name)
 
 
 def minute_series(day, raw_dir):
-    """(price, volume) per minute over the FRED day; price carried forward over empty minutes."""
+    """(price, volume) per minute over the day. Price at t = open of the candle starting at t."""
     df = pd.DataFrame(json.loads((raw_dir / f"{day:%Y-%m-%d}.json").read_text()),
                       columns=["t", "low", "high", "open", "close", "volume"])
     df = df.drop_duplicates("t").sort_values("t")
     idx = pd.date_range(day_start(day), periods=24 * 60 + 1, freq="1min")
     when = pd.to_datetime(df["t"], unit="s", utc=True)
-    price = pd.Series(df["close"].to_numpy(), index=when)
-    price = price.reindex(idx.union(price.index)).ffill().reindex(idx)
-    volume = pd.Series(df["volume"].to_numpy(), index=when).reindex(idx).fillna(0.0)
+    if not idx.isin(when).all():
+        raise ValueError(f"{day:%Y-%m-%d}: candles missing inside the day; refetch this file")
+    price = pd.Series(df["open"].to_numpy(), index=when).reindex(idx)
+    volume = pd.Series(df["volume"].to_numpy(), index=when).reindex(idx)
     return price, volume
 
 
@@ -105,7 +116,7 @@ def day_measures(day, raw_dir):
         s, e = two_pm + pd.Timedelta(minutes=a), two_pm + pd.Timedelta(minutes=b)
         out[("Realized volatility (%)", label)] = realized_vol(price.loc[s:e])
         out[("Absolute return (%)", label)] = 100 * abs(price.loc[e] / price.loc[s] - 1)
-        out[("Volume (BTC)", label)] = volume.loc[s:e].sum()
+        out[("Volume (BTC)", label)] = volume.loc[s:e - pd.Timedelta(minutes=1)].sum()
     out[("Realized volatility (%)", "Full day (5-minute)")] = realized_vol(price.iloc[::5])
     return out
 
